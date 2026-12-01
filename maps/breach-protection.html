@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breach Protection – Cisco Live EMEA 2027</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --night: #07182D; --blue: #0A60FF; --cyan: #02C8FF; --pink: #FF007F; --orange: #FF9000;
+        --ink: #1B2A3D; --muted: #5B6B80; --line: #DCE3EE; --soft: #F3F6FB; --blue-soft: #EAF1FF;
+        --grad: linear-gradient(to right, #0A60FF, #02C8FF, #02C8FF, #FF007F, #FF9000); }
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt;
+       line-height: 1.45; color: var(--ink); margin: 0; background: #fff; }
+a { color: var(--blue); text-decoration: none; }
+
+/* Header */
+.hero { border: 1px solid var(--line); border-radius: 15px; padding: 16pt 18pt 14pt; position: relative;
+        overflow: hidden; margin-bottom: 14pt; background: #fff; }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5pt; background: var(--grad); }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
+           margin: 4pt 0 0; }
+h1 { font-size: 26pt; line-height: 1.1; font-weight: 800; color: var(--night); margin: 4pt 0 6pt;
+     letter-spacing: -.01em; }
+.crumb { font-size: 9.5pt; color: var(--muted); margin: 0 0 10pt; }
+.crumb b { color: var(--night); font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 5pt; }
+.pill { display: inline-block; border-radius: 32px; padding: 2.5pt 9pt; font-size: 8pt; font-weight: 600;
+        background: var(--blue-soft); color: var(--night); white-space: nowrap; }
+.pill.strong { background: var(--night); color: #fff; }
+
+/* Section titles */
+h2.section { font-size: 13pt; font-weight: 800; color: var(--night); margin: 16pt 0 8pt; display: flex;
+             align-items: center; gap: 8pt; }
+h2.section::after { content: ""; flex: 1; height: 2pt; border-radius: 2pt; background: var(--grad); opacity: .85; }
+
+/* Static mini-calendar: common time scale, one column per event day. */
+.calendar-section { break-inside: avoid; }
+.minical { display: grid; grid-template-columns: 30pt repeat(5, minmax(0, 1fr));
+           border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cal-axis, .cal-day { min-width: 0; }
+.cal-day { border-left: 1px solid var(--line); }
+.cal-heading { height: 28pt; display: flex; align-items: center; justify-content: center;
+               background: var(--soft); color: var(--night); font-size: 8pt; font-weight: 700; }
+.cal-track { height: 360pt; position: relative; background: #fff; }
+.cal-hour { position: absolute; left: 0; right: 0; border-top: 1px solid #E8EDF5; }
+.cal-axis .cal-hour { border: 0; text-align: right; padding-right: 4pt;
+                      color: var(--muted); font-size: 6.5pt; transform: translateY(-50%); }
+.cal-block { position: absolute; display: block; padding: 4pt 3pt; border-radius: 6px;
+             border: 1px solid #ADC5EF; border-left: 2pt solid var(--blue);
+             background: var(--blue-soft); color: var(--night); overflow: hidden; }
+.cal-block strong { display: block; font-size: 6.5pt; font-weight: 800; white-space: nowrap;
+                    color: var(--night); letter-spacing: -.02em; }
+.cal-block time { display: block; font-size: 6pt; line-height: 1.4; color: #34465E; }
+.cal-block.narrow { padding-left: 2pt; padding-right: 2pt; }
+.cal-block.narrow strong { font-size: 5pt; letter-spacing: -.03em; }
+.cal-block.narrow time { font-size: 5.5pt; }
+.cal-empty { padding: 12pt 4pt; text-align: center; font-size: 7pt; color: var(--muted); }
+.cal-note { font-size: 7.5pt; color: var(--muted); margin: 6pt 0 10pt; }
+.walkin { font-size: 8pt; color: var(--night); }
+.sessions-heading { break-before: page; }
+
+/* Levels */
+.lvl { display: inline-block; border-radius: 32px; padding: 1pt 7pt; font-size: 7.4pt; font-weight: 700;
+       border: 1px solid currentColor; white-space: nowrap; }
+.lvl-1 { color: #0B8FB8; } .lvl-2 { color: var(--blue); } .lvl-3 { color: #D6006B; } .lvl-0 { color: var(--muted); }
+
+/* Session cards */
+.session { border: 1px solid var(--line); border-radius: 12px; padding: 11pt 13pt 10pt; margin: 0 0 9pt;
+           position: relative; overflow: hidden; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.session::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5pt;
+                   background: linear-gradient(to bottom, #0A60FF, #02C8FF); }
+.shead { break-inside: avoid; break-after: avoid; }
+.tagline { display: flex; align-items: center; gap: 5pt; margin-bottom: 4pt; }
+.session-code { display: inline-block; border-radius: 32px; padding: 1.5pt 8pt; font-size: 7.8pt; font-weight: 700;
+        background: var(--blue); color: #fff; letter-spacing: .03em; }
+.type { font-size: 7.8pt; font-weight: 600; color: var(--muted); }
+h3 { font-size: 12pt; line-height: 1.25; font-weight: 700; color: var(--night); margin: 0 0 7pt; }
+.facts { display: grid; grid-template-columns: 52pt 1fr; gap: 2pt 8pt; font-size: 8.3pt; margin: 0 0 7pt;
+         background: var(--soft); border-radius: 10px; padding: 6pt 9pt; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.facts dd.when { font-weight: 600; color: var(--night); }
+.chips { display: flex; flex-wrap: wrap; gap: 3pt; }
+.chip { border-radius: 32px; padding: 0.5pt 6.5pt; font-size: 7.5pt; background: #fff; border: 1px solid var(--line); }
+.abstract p { margin: 0 0 5pt; text-align: justify; }
+.session-description { margin: 8pt 0; }
+.session-description summary { cursor: pointer; color: var(--night); font-weight: 600;
+                               padding: 5pt 0; }
+.session-description summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.session-description[open] summary { margin-bottom: 5pt; }
+.label { font-size: 7.6pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .1em;
+         margin: 7pt 0 3pt; }
+.speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 12pt; }
+.speaker { break-inside: avoid; font-size: 8.5pt; }
+.speaker b { font-weight: 700; color: var(--night); }
+.speaker span { color: var(--muted); }
+
+.foot { margin-top: 14pt; font-size: 7.8pt; color: var(--muted); padding-top: 7pt; position: relative; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2pt; border-radius: 2pt;
+                background: var(--grad); }
+@media screen {
+  body { font-size: 15px; }
+  .document { max-width: 1060px; margin: 0 auto; padding: 0 24px 40px; }
+  .hero { margin-top: 16px; }
+  .calendar-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .minical { min-width: 820px; }
+  .cal-block strong { font-size: 10px; }
+  .cal-block time { font-size: 9px; }
+  .cal-block.narrow strong { font-size: 9px; }
+  .cal-block.narrow time { font-size: 8px; }
+  .session { padding: 22px; margin-bottom: 20px; }
+  .session h3 { font-size: 22px; }
+  .facts { font-size: 14px; grid-template-columns: 75px minmax(0, 1fr); }
+  .facts dd { overflow-wrap: anywhere; }
+  .abstract p { text-align: left; }
+  .speaker { font-size: 14px; }
+  .tagline { flex-wrap: wrap; }
+  .session-code { color: #fff; }
+  .sessions-heading { margin-top: 32px; }
+}
+@media screen and (max-width: 600px) {
+  .document { padding-inline: 16px; }
+  .speakers { grid-template-columns: 1fr; }
+  .session { padding: 18px 14px; }
+}
+@media print {
+  .map-toolbar { display: none; }
+  .calendar-scroll { overflow: visible; }
+}
+</style></head><body>
+<nav class="map-toolbar container" aria-label="Learning map navigation">
+<a href="../index.html">← All learning maps</a>
+<a class="download-button" href="../pdf/breach-protection.pdf" download>Download PDF ↓</a>
+</nav>
+<main class="document">
+<div class="hero">
+<p class="eyebrow">Cisco Live EMEA 2027 · Learning Map</p>
+<h1>Breach Protection</h1>
+<p class="crumb">Security › <b>Breach Protection</b></p>
+<div class="pills"><span class="pill strong">4 sessions</span><span class="pill">London, 8–12 February 2027</span>
+<span class="pill">Local London time (Europe/London)</span><span class="pill">Catalog data: 30 Nov 2026</span></div>
+</div>
+
+<section class="calendar-section">
+<h2 class="section">Week at a glance</h2>
+<div class="calendar-scroll"><div class="minical">
+<div class="cal-axis"><div class="cal-heading">GMT</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt">09:00</div><div class="cal-hour" style="top: 36.0pt">10:00</div><div class="cal-hour" style="top: 72.0pt">11:00</div><div class="cal-hour" style="top: 108.0pt">12:00</div><div class="cal-hour" style="top: 144.0pt">13:00</div><div class="cal-hour" style="top: 180.0pt">14:00</div><div class="cal-hour" style="top: 216.0pt">15:00</div><div class="cal-hour" style="top: 252.0pt">16:00</div><div class="cal-hour" style="top: 288.0pt">17:00</div><div class="cal-hour" style="top: 324.0pt">18:00</div>
+</div></div>
+<div class="cal-day"><div class="cal-heading">Mon 08</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+
+<div class="cal-empty">No sessions</div>
+</div></div><div class="cal-day"><div class="cal-heading">Tue 09</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+
+<div class="cal-empty">No sessions</div>
+</div></div><div class="cal-day"><div class="cal-heading">Wed 10</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+<a class="cal-block" href="#1785948304720001kQ6w" title="BRKSEC-2248 — Design and Deploy Cisco Network Detection and Response Solutions" style="top: 279.0pt; height: 54.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2248</strong><time>16:45–18:15</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Thu 11</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+<a class="cal-block" href="#1782231469155001oJBB" title="BRKSEC-2536 — Inside the Network: Extending Firewall Security with Network Visibility and Behavior Detection" style="top: 216.0pt; height: 54.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2536</strong><time>15:00–16:30</time></a><a class="cal-block" href="#1785307261971001SgXQ" title="BRKSEC-2565 — Beyond Inbox: Leveraging Cisco ETD Gateway and Journaling for M365" style="top: 279.0pt; height: 54.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2565</strong><time>16:45–18:15</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Fri 12</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+<a class="cal-block" href="#1783721503061001LZ7w" title="BRKSEC-2520 — Who Can See This Case? Design a Team-Based SOC" style="top: 0.0pt; height: 36.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2520</strong><time>09:00–10:00</time></a>
+
+</div></div>
+</div></div>
+<p class="cal-note">Local London time. Simultaneous sessions appear side by side. Click a code to open its detailed description. This is a learning map, not a reserved agenda.</p>
+
+</section>
+
+<h2 class="section sessions-heading">Sessions</h2>
+<div class="session" id="1785948304720001kQ6w">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2248</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Design and Deploy Cisco Network Detection and Response Solutions</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 16:45–18:15 · ICC Capital Suite 16</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2248">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2248</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Network Detection and Response (NDR) tools are critical components for any SOC or NOC and provide a great value for both users. Designing and deploying an NDR to provide complete visibility across hybrid network is key for successful and smooth day to day operation. This session will provide details on how to design and deploy Secure Network Analytics (SNA) in a hybrid environment. You will learn all the components (new and old) and how they fit in your network to provide visibility into workloads on-prem and in the cloud as well as users and devices locally or remotely. The attendees will learn how to integrate the different telemetry sources and their contribution into the analytics including firewall, network, endpoint and cloud data. This session includes details on SNA architecture as well as configuration and troubleshooting guidelines based on requirements and uses cases.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Hanna Jabbour</b><br><span>Principal Technical Marketing Engineer, Cisco</span></div></div>
+</div><div class="session" id="1782231469155001oJBB">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2536</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Inside the Network: Extending Firewall Security with Network Visibility and Behavior Detection</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 15:00–16:30 · ICC Capital Suite 8</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2536">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2536</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>The modern network has changed. While Cisco Firepower Threat Defense (FTD) provides robust North-South traffic control, relying solely on perimeter defenses leaves a significant blind spot regarding East-West traffic and internal lateral movement. This session explores how to unify your security posture by integrating Cisco FTD with other technologies such as Security in Cloud Control, Secure Network Analytics, and the Identity Services Engine (ISE) to increase visibility, segmentation effectiveness and behaviour based detection. Attendees will learn how to augment traditional segmentation policies with rich identity context and behavioural analytics, enabling security teams to detect anomalous behaviour, identify potential data exfiltration, and gain a holistic view of the network fabric. Discover how to transform your firewall deployment into a proactive, intelligent security sensor.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Matthew Robertson</b><br><span>Distinguished Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785307261971001SgXQ">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2565</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Beyond Inbox: Leveraging Cisco ETD Gateway and Journaling for M365</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 16:45–18:15 · ICC Capital Suite 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2565">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2565</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Modernize your email security strategy by integrating Cisco Email Threat Defense (ETD) with your Microsoft 365 environment. This session explores the latest innovations in ETD, focusing on the powerful hybrid capabilities that combine API-based protection with advanced gateway features and journaling. Learn how to architect a multi-layered defense that complements native Microsoft security, providing enhanced visibility and automated response. We will demonstrate how to leverage these new gateway features to gain granular control over inbound, outbound, and internal traffic, ensuring comprehensive protection against sophisticated phishing and BEC. This session will include information about the new integration with Secure Access DLP and how to intgrate with non-Microsoft solutions including Google. Join us to see how Cisco is redefining email security for the modern enterprise.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Sergio Pinto</b><br><span>Technical Leader, Cisco</span></div></div>
+</div><div class="session" id="1783721503061001LZ7w">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2520</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Who Can See This Case? Design a Team-Based SOC</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Fri 12 Feb, 09:00–10:00 · ICC Capital Suite 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Splunk</span><span class="chip">Operations</span><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2520">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2520</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Security operations centers (SOCs) increasingly divide work across regions, analyst tiers, specialists, and service providers. Roles define what people can do, but mature SOCs must also control which findings, investigations, and response actions each team can access. This intermediate session uses anonymized customer scenarios to show how team queues, role-based access control (RBAC), automated routing, and transfers create security boundaries in Splunk Enterprise Security 8.4 and later without slowing investigations.</p><p>You’ll leave with ideas to:</p><p>Design roles and queues around your SOC</p><p>Escalate cases without exposing sensitive work</p><p>Introduce enforcement while validating dashboards, automation, and integrations</p><p>The session is intended for Splunk Enterprise Security administrators, SOC managers, and security architects. Familiarity with findings and investigations is recommended.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Josh Beckett</b><br><span>Product Manager - Splunk Enterprise Security, Cisco</span></div></div>
+</div>
+
+<div class="foot">Generated 30 Nov 2026 18:06 from the public Cisco Live session catalog. Sessions, times and rooms may change; check the catalog link before the event. Reservation is done on ciscolive.com.</div>
+</main>
+</body></html>

@@ -1,0 +1,539 @@
+{
+  "event": "Cisco Live EMEA 2027",
+  "fetched_at": "2026-11-30T15:02:21+00:00",
+  "map_count": 62,
+  "categories": [
+    {
+      "name": "AI Platform",
+      "slug": "ai-platform",
+      "icon": "AP",
+      "maps": [
+        {
+          "id": "1736166475792002YcEa",
+          "name": "Agentic Operations",
+          "slug": "agentic-operations",
+          "parent": "AI Platform",
+          "session_count": 11
+        },
+        {
+          "id": "1736166475792001YWvR",
+          "name": "Agentic Security",
+          "slug": "agentic-security",
+          "parent": "AI Platform",
+          "session_count": 4
+        },
+        {
+          "id": "1736166370900001wYvJ",
+          "name": "AI Fundamentals",
+          "slug": "ai-fundamentals",
+          "parent": "AI Platform",
+          "session_count": 5
+        }
+      ]
+    },
+    {
+      "name": "Cloud",
+      "slug": "cloud",
+      "icon": "C",
+      "maps": [
+        {
+          "id": "1793794548232003wnys",
+          "name": "Cloud Native / Private Cloud",
+          "slug": "cloud-native-private-cloud",
+          "parent": "Cloud",
+          "session_count": 2
+        },
+        {
+          "id": "1793794548232002wQ4j",
+          "name": "Connectivity / MultiCloud",
+          "slug": "connectivity-multicloud",
+          "parent": "Cloud",
+          "session_count": 3
+        },
+        {
+          "id": "1793794548232001wbG2",
+          "name": "Isovalent / Microservices",
+          "slug": "isovalent-microservices",
+          "parent": "Cloud",
+          "session_count": 3
+        }
+      ]
+    },
+    {
+      "name": "Collaboration",
+      "slug": "collaboration",
+      "icon": "C",
+      "maps": [
+        {
+          "id": "1759402547776001qeR8",
+          "name": "Calling and Phones",
+          "slug": "calling-and-phones",
+          "parent": "Collaboration",
+          "session_count": 12
+        },
+        {
+          "id": "1614364767910003wzD6",
+          "name": "Collaboration Platform, Security and Identity",
+          "slug": "collaboration-platform-security-and-identity",
+          "parent": "Collaboration",
+          "session_count": 4
+        },
+        {
+          "id": "1759402591930001RCQK",
+          "name": "Collaboration Solutions and Integrations",
+          "slug": "collaboration-solutions-and-integrations",
+          "parent": "Collaboration",
+          "session_count": 5
+        },
+        {
+          "id": "1759402547776002q03z",
+          "name": "Collaboration Troubleshooting",
+          "slug": "collaboration-troubleshooting",
+          "parent": "Collaboration",
+          "session_count": 3
+        },
+        {
+          "id": "1614364767910005w283",
+          "name": "Meetings and Video Endpoints",
+          "slug": "meetings-and-video-endpoints",
+          "parent": "Collaboration",
+          "session_count": 6
+        }
+      ]
+    },
+    {
+      "name": "Cross Architecture",
+      "slug": "cross-architecture",
+      "icon": "CA",
+      "maps": [
+        {
+          "id": "1794999528836002jqfl",
+          "name": "Operating with One Cisco Platform",
+          "slug": "operating-with-one-cisco-platform",
+          "parent": "Cross Architecture",
+          "session_count": 10
+        }
+      ]
+    },
+    {
+      "name": "Data Center",
+      "slug": "data-center",
+      "icon": "DC",
+      "maps": [
+        {
+          "id": "1614365003478001MP4u",
+          "name": "ACI Technologies",
+          "slug": "aci-technologies",
+          "parent": "Data Center",
+          "session_count": 8
+        },
+        {
+          "id": "1775676585203002ptmu",
+          "name": "AI Infrastructure",
+          "slug": "ai-infrastructure",
+          "parent": "Data Center",
+          "session_count": 6
+        },
+        {
+          "id": "1679346023238001mzbc",
+          "name": "DC Operations",
+          "slug": "dc-operations",
+          "parent": "Data Center",
+          "session_count": 7
+        },
+        {
+          "id": "1775676585203001pQGD",
+          "name": "Hyperfabric",
+          "slug": "hyperfabric",
+          "parent": "Data Center",
+          "session_count": 3
+        },
+        {
+          "id": "1614365003478002MIBb",
+          "name": "NXOS Technologies",
+          "slug": "nxos-technologies",
+          "parent": "Data Center",
+          "session_count": 12
+        }
+      ]
+    },
+    {
+      "name": "Data Center Compute",
+      "slug": "data-center-compute",
+      "icon": "DC",
+      "maps": [
+        {
+          "id": "1793805222010001h53E",
+          "name": "Cisco Full Stack Automation",
+          "slug": "cisco-full-stack-automation",
+          "parent": "Data Center Compute",
+          "session_count": 2
+        },
+        {
+          "id": "1743806461950003On8N",
+          "name": "Cisco Intersight Operations Management",
+          "slug": "cisco-intersight-operations-management",
+          "parent": "Data Center Compute",
+          "session_count": 3
+        },
+        {
+          "id": "1743806461950002Oj3n",
+          "name": "Compute AI and Full Stack Solutions",
+          "slug": "compute-ai-and-full-stack-solutions",
+          "parent": "Data Center Compute",
+          "session_count": 7
+        },
+        {
+          "id": "1743806461950001OQmM",
+          "name": "UCS Compute Technologies",
+          "slug": "ucs-compute-technologies",
+          "parent": "Data Center Compute",
+          "session_count": 2
+        },
+        {
+          "id": "1759307982621001IUsJ",
+          "name": "UCS Edge and Fleet Management",
+          "slug": "ucs-edge-and-fleet-management",
+          "parent": "Data Center Compute",
+          "session_count": 2
+        }
+      ]
+    },
+    {
+      "name": "DevNet",
+      "slug": "devnet",
+      "icon": "D",
+      "maps": [
+        {
+          "id": "1793974104982002DBa5",
+          "name": "RadKit, Crossworks, Cisco Cloud Control",
+          "slug": "radkit-crossworks-cisco-cloud-control",
+          "parent": "DevNet",
+          "session_count": 5
+        }
+      ]
+    },
+    {
+      "name": "IPv6",
+      "slug": "ipv6",
+      "icon": "I",
+      "maps": [
+        {
+          "id": "1654447523264002wEIh",
+          "name": "Deploying and Securing IPv6",
+          "slug": "deploying-and-securing-ipv6",
+          "parent": "IPv6",
+          "session_count": 14
+        }
+      ]
+    },
+    {
+      "name": "Industrial IoT",
+      "slug": "industrial-iot",
+      "icon": "II",
+      "maps": [
+        {
+          "id": "1793894185266001WPe8",
+          "name": "Industrial Security",
+          "slug": "industrial-security",
+          "parent": "Industrial Internet of Things",
+          "session_count": 6
+        },
+        {
+          "id": "1793894185266002W6he",
+          "name": "Industrial Wireless",
+          "slug": "industrial-wireless",
+          "parent": "Industrial Internet of Things",
+          "session_count": 5
+        },
+        {
+          "id": "1793894185265001WmmE",
+          "name": "Manufacturing",
+          "slug": "manufacturing",
+          "parent": "Industrial Internet of Things",
+          "session_count": 7
+        },
+        {
+          "id": "1793894185265002W40U",
+          "name": "Utilities",
+          "slug": "utilities",
+          "parent": "Industrial Internet of Things",
+          "session_count": 5
+        }
+      ]
+    },
+    {
+      "name": "Mass-Scale Infrastructure",
+      "slug": "mass-scale-infrastructure",
+      "icon": "MI",
+      "maps": [
+        {
+          "id": "1794402240311001T59K",
+          "name": "Cisco Architectures for Secure Global Connectivity",
+          "slug": "cisco-architectures-for-secure-global-connectivity",
+          "parent": "Mass Scale Infrastructure",
+          "session_count": 9
+        },
+        {
+          "id": "1794402240311002TrgP",
+          "name": "Cisco Autonomous Network Operations",
+          "slug": "cisco-autonomous-network-operations",
+          "parent": "Mass Scale Infrastructure",
+          "session_count": 7
+        },
+        {
+          "id": "1794402240311003T78k",
+          "name": "Converged Optical Transport & High-Speed Optics",
+          "slug": "converged-optical-transport-high-speed-optics",
+          "parent": "Mass Scale Infrastructure",
+          "session_count": 4
+        },
+        {
+          "id": "1794402240311004TIzg",
+          "name": "Essential Building Blocks of Network Modernization",
+          "slug": "essential-building-blocks-of-network-modernization",
+          "parent": "Mass Scale Infrastructure",
+          "session_count": 7
+        }
+      ]
+    },
+    {
+      "name": "Networking",
+      "slug": "networking",
+      "icon": "N",
+      "maps": [
+        {
+          "id": "1727080464498001RVwC",
+          "name": "Campus Architecture",
+          "slug": "campus-architecture",
+          "parent": "Networking",
+          "session_count": 9
+        },
+        {
+          "id": "1793805429064004ATbz",
+          "name": "Dive into Catalyst SD-WAN Operations",
+          "slug": "dive-into-catalyst-sd-wan-operations",
+          "parent": "Networking",
+          "session_count": 17
+        },
+        {
+          "id": "1793805429064003Ai4q",
+          "name": "Dive into Cisco Secure Routers",
+          "slug": "dive-into-cisco-secure-routers",
+          "parent": "Networking",
+          "session_count": 6
+        },
+        {
+          "id": "1793986013101001ZJSI",
+          "name": "Dive into Cloud-Managed IOS XE",
+          "slug": "dive-into-cloud-managed-ios-xe",
+          "parent": "Networking",
+          "session_count": 4
+        },
+        {
+          "id": "1793805429064002At3F",
+          "name": "Dive into Meraki Dashboard SD-WAN",
+          "slug": "dive-into-meraki-dashboard-sd-wan",
+          "parent": "Networking",
+          "session_count": 1
+        },
+        {
+          "id": "1793805429064005AOsd",
+          "name": "Dive into Post-Quantum Cryptography (PQC)",
+          "slug": "dive-into-post-quantum-cryptography-pqc",
+          "parent": "Networking",
+          "session_count": 6
+        },
+        {
+          "id": "1726839131483002M1rK",
+          "name": "Dive into SASE Architecture",
+          "slug": "dive-into-sase-architecture",
+          "parent": "Networking",
+          "session_count": 6
+        },
+        {
+          "id": "1793805429064001AJBZ",
+          "name": "Dive into Unified Branch Design",
+          "slug": "dive-into-unified-branch-design",
+          "parent": "Networking",
+          "session_count": 13
+        },
+        {
+          "id": "1698923333477001CojL",
+          "name": "Enterprise Security",
+          "slug": "enterprise-security",
+          "parent": "Networking",
+          "session_count": 10
+        },
+        {
+          "id": "1727080464498004RvVZ",
+          "name": "EVPN",
+          "slug": "evpn",
+          "parent": "Networking",
+          "session_count": 8
+        },
+        {
+          "id": "1727779301469003ljUo",
+          "name": "Infrastructure as Code",
+          "slug": "infrastructure-as-code",
+          "parent": "Networking",
+          "session_count": 12
+        },
+        {
+          "id": "1727080464498003RnJg",
+          "name": "SD-Access; LISP",
+          "slug": "sd-access-lisp",
+          "parent": "Networking",
+          "session_count": 13
+        },
+        {
+          "id": "1743807571846001MhZc",
+          "name": "Secure Networking Innovations for the AI Era",
+          "slug": "secure-networking-innovations-for-the-ai-era",
+          "parent": "Networking",
+          "session_count": 15
+        },
+        {
+          "id": "1614365278184008wChc",
+          "name": "Switching",
+          "slug": "switching",
+          "parent": "Networking",
+          "session_count": 10
+        },
+        {
+          "id": "1744669984313001Zydz",
+          "name": "Wi-Fi Automation & Troubleshooting",
+          "slug": "wi-fi-automation-troubleshooting",
+          "parent": "Networking",
+          "session_count": 6
+        },
+        {
+          "id": "1743807211496002w6rC",
+          "name": "Wi-Fi Innovations and Services",
+          "slug": "wi-fi-innovations-and-services",
+          "parent": "Networking",
+          "session_count": 10
+        },
+        {
+          "id": "1743807211496001w7ZC",
+          "name": "Wi-Fi Technology and Design",
+          "slug": "wi-fi-technology-and-design",
+          "parent": "Networking",
+          "session_count": 12
+        }
+      ]
+    },
+    {
+      "name": "Observability",
+      "slug": "observability",
+      "icon": "O",
+      "maps": [
+        {
+          "id": "1793808187195001ac54",
+          "name": "Agentic SOC",
+          "slug": "agentic-soc",
+          "parent": "Observability",
+          "session_count": 6
+        },
+        {
+          "id": "1793808187196001a3dC",
+          "name": "Cisco Data Fabric",
+          "slug": "cisco-data-fabric",
+          "parent": "Observability",
+          "session_count": 6
+        },
+        {
+          "id": "1793808187196002avS6",
+          "name": "Observability for AI",
+          "slug": "observability-for-ai",
+          "parent": "Observability",
+          "session_count": 6
+        },
+        {
+          "id": "1793808187196003aA5r",
+          "name": "Tokenomics",
+          "slug": "tokenomics",
+          "parent": "Observability",
+          "session_count": 2
+        }
+      ]
+    },
+    {
+      "name": "Security",
+      "slug": "security",
+      "icon": "S",
+      "maps": [
+        {
+          "id": "1793806153344001jGwm",
+          "name": "AI",
+          "slug": "ai",
+          "parent": "Security",
+          "session_count": 4
+        },
+        {
+          "id": "1727777415250003XTp1",
+          "name": "Breach Protection",
+          "slug": "breach-protection",
+          "parent": "Security",
+          "session_count": 4
+        },
+        {
+          "id": "1710889711436001rjGp",
+          "name": "Cloud Protection",
+          "slug": "cloud-protection",
+          "parent": "Security",
+          "session_count": 10
+        },
+        {
+          "id": "1614366204738003MOwF",
+          "name": "General Security",
+          "slug": "general-security",
+          "parent": "Security",
+          "session_count": 13
+        },
+        {
+          "id": "1648148057033001PAT0",
+          "name": "Identity",
+          "slug": "identity",
+          "parent": "Security",
+          "session_count": 8
+        },
+        {
+          "id": "1614366204738005MTlN",
+          "name": "ISE",
+          "slug": "ise",
+          "parent": "Security",
+          "session_count": 9
+        },
+        {
+          "id": "1664471828654004W9wA",
+          "name": "Network Security",
+          "slug": "network-security",
+          "parent": "Security",
+          "session_count": 15
+        },
+        {
+          "id": "1793270576535001UBOm",
+          "name": "Zero Trust Network Access",
+          "slug": "zero-trust-network-access",
+          "parent": "Security",
+          "session_count": 11
+        }
+      ]
+    },
+    {
+      "name": "Sustainability",
+      "slug": "sustainability",
+      "icon": "S",
+      "maps": [
+        {
+          "id": "1654445964194002bNUB",
+          "name": "Sustainability",
+          "slug": "sustainability",
+          "parent": "Sustainability",
+          "session_count": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Trust Network Access – Cisco Live EMEA 2027</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --night: #07182D; --blue: #0A60FF; --cyan: #02C8FF; --pink: #FF007F; --orange: #FF9000;
+        --ink: #1B2A3D; --muted: #5B6B80; --line: #DCE3EE; --soft: #F3F6FB; --blue-soft: #EAF1FF;
+        --grad: linear-gradient(to right, #0A60FF, #02C8FF, #02C8FF, #FF007F, #FF9000); }
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt;
+       line-height: 1.45; color: var(--ink); margin: 0; background: #fff; }
+a { color: var(--blue); text-decoration: none; }
+
+/* Header */
+.hero { border: 1px solid var(--line); border-radius: 15px; padding: 16pt 18pt 14pt; position: relative;
+        overflow: hidden; margin-bottom: 14pt; background: #fff; }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5pt; background: var(--grad); }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
+           margin: 4pt 0 0; }
+h1 { font-size: 26pt; line-height: 1.1; font-weight: 800; color: var(--night); margin: 4pt 0 6pt;
+     letter-spacing: -.01em; }
+.crumb { font-size: 9.5pt; color: var(--muted); margin: 0 0 10pt; }
+.crumb b { color: var(--night); font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 5pt; }
+.pill { display: inline-block; border-radius: 32px; padding: 2.5pt 9pt; font-size: 8pt; font-weight: 600;
+        background: var(--blue-soft); color: var(--night); white-space: nowrap; }
+.pill.strong { background: var(--night); color: #fff; }
+
+/* Section titles */
+h2.section { font-size: 13pt; font-weight: 800; color: var(--night); margin: 16pt 0 8pt; display: flex;
+             align-items: center; gap: 8pt; }
+h2.section::after { content: ""; flex: 1; height: 2pt; border-radius: 2pt; background: var(--grad); opacity: .85; }
+
+/* Static mini-calendar: common time scale, one column per event day. */
+.calendar-section { break-inside: avoid; }
+.minical { display: grid; grid-template-columns: 30pt repeat(5, minmax(0, 1fr));
+           border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cal-axis, .cal-day { min-width: 0; }
+.cal-day { border-left: 1px solid var(--line); }
+.cal-heading { height: 28pt; display: flex; align-items: center; justify-content: center;
+               background: var(--soft); color: var(--night); font-size: 8pt; font-weight: 700; }
+.cal-track { height: 360pt; position: relative; background: #fff; }
+.cal-hour { position: absolute; left: 0; right: 0; border-top: 1px solid #E8EDF5; }
+.cal-axis .cal-hour { border: 0; text-align: right; padding-right: 4pt;
+                      color: var(--muted); font-size: 6.5pt; transform: translateY(-50%); }
+.cal-block { position: absolute; display: block; padding: 4pt 3pt; border-radius: 6px;
+             border: 1px solid #ADC5EF; border-left: 2pt solid var(--blue);
+             background: var(--blue-soft); color: var(--night); overflow: hidden; }
+.cal-block strong { display: block; font-size: 6.5pt; font-weight: 800; white-space: nowrap;
+                    color: var(--night); letter-spacing: -.02em; }
+.cal-block time { display: block; font-size: 6pt; line-height: 1.4; color: #34465E; }
+.cal-block.narrow { padding-left: 2pt; padding-right: 2pt; }
+.cal-block.narrow strong { font-size: 5pt; letter-spacing: -.03em; }
+.cal-block.narrow time { font-size: 5.5pt; }
+.cal-empty { padding: 12pt 4pt; text-align: center; font-size: 7pt; color: var(--muted); }
+.cal-note { font-size: 7.5pt; color: var(--muted); margin: 6pt 0 10pt; }
+.walkin { font-size: 8pt; color: var(--night); }
+.sessions-heading { break-before: page; }
+
+/* Levels */
+.lvl { display: inline-block; border-radius: 32px; padding: 1pt 7pt; font-size: 7.4pt; font-weight: 700;
+       border: 1px solid currentColor; white-space: nowrap; }
+.lvl-1 { color: #0B8FB8; } .lvl-2 { color: var(--blue); } .lvl-3 { color: #D6006B; } .lvl-0 { color: var(--muted); }
+
+/* Session cards */
+.session { border: 1px solid var(--line); border-radius: 12px; padding: 11pt 13pt 10pt; margin: 0 0 9pt;
+           position: relative; overflow: hidden; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.session::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5pt;
+                   background: linear-gradient(to bottom, #0A60FF, #02C8FF); }
+.shead { break-inside: avoid; break-after: avoid; }
+.tagline { display: flex; align-items: center; gap: 5pt; margin-bottom: 4pt; }
+.session-code { display: inline-block; border-radius: 32px; padding: 1.5pt 8pt; font-size: 7.8pt; font-weight: 700;
+        background: var(--blue); color: #fff; letter-spacing: .03em; }
+.type { font-size: 7.8pt; font-weight: 600; color: var(--muted); }
+h3 { font-size: 12pt; line-height: 1.25; font-weight: 700; color: var(--night); margin: 0 0 7pt; }
+.facts { display: grid; grid-template-columns: 52pt 1fr; gap: 2pt 8pt; font-size: 8.3pt; margin: 0 0 7pt;
+         background: var(--soft); border-radius: 10px; padding: 6pt 9pt; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.facts dd.when { font-weight: 600; color: var(--night); }
+.chips { display: flex; flex-wrap: wrap; gap: 3pt; }
+.chip { border-radius: 32px; padding: 0.5pt 6.5pt; font-size: 7.5pt; background: #fff; border: 1px solid var(--line); }
+.abstract p { margin: 0 0 5pt; text-align: justify; }
+.session-description { margin: 8pt 0; }
+.session-description summary { cursor: pointer; color: var(--night); font-weight: 600;
+                               padding: 5pt 0; }
+.session-description summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.session-description[open] summary { margin-bottom: 5pt; }
+.label { font-size: 7.6pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .1em;
+         margin: 7pt 0 3pt; }
+.speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 12pt; }
+.speaker { break-inside: avoid; font-size: 8.5pt; }
+.speaker b { font-weight: 700; color: var(--night); }
+.speaker span { color: var(--muted); }
+
+.foot { margin-top: 14pt; font-size: 7.8pt; color: var(--muted); padding-top: 7pt; position: relative; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2pt; border-radius: 2pt;
+                background: var(--grad); }
+@media screen {
+  body { font-size: 15px; }
+  .document { max-width: 1060px; margin: 0 auto; padding: 0 24px 40px; }
+  .hero { margin-top: 16px; }
+  .calendar-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .minical { min-width: 820px; }
+  .cal-block strong { font-size: 10px; }
+  .cal-block time { font-size: 9px; }
+  .cal-block.narrow strong { font-size: 9px; }
+  .cal-block.narrow time { font-size: 8px; }
+  .session { padding: 22px; margin-bottom: 20px; }
+  .session h3 { font-size: 22px; }
+  .facts { font-size: 14px; grid-template-columns: 75px minmax(0, 1fr); }
+  .facts dd { overflow-wrap: anywhere; }
+  .abstract p { text-align: left; }
+  .speaker { font-size: 14px; }
+  .tagline { flex-wrap: wrap; }
+  .session-code { color: #fff; }
+  .sessions-heading { margin-top: 32px; }
+}
+@media screen and (max-width: 600px) {
+  .document { padding-inline: 16px; }
+  .speakers { grid-template-columns: 1fr; }
+  .session { padding: 18px 14px; }
+}
+@media print {
+  .map-toolbar { display: none; }
+  .calendar-scroll { overflow: visible; }
+}
+</style></head><body>
+<nav class="map-toolbar container" aria-label="Learning map navigation">
+<a href="../index.html">← All learning maps</a>
+<a class="download-button" href="../pdf/zero-trust-network-access.pdf" download>Download PDF ↓</a>
+</nav>
+<main class="document">
+<div class="hero">
+<p class="eyebrow">Cisco Live EMEA 2027 · Learning Map</p>
+<h1>Zero Trust Network Access</h1>
+<p class="crumb">Security › <b>Zero Trust Network Access</b></p>
+<div class="pills"><span class="pill strong">11 sessions</span><span class="pill">London, 8–12 February 2027</span>
+<span class="pill">Local London time (Europe/London)</span><span class="pill">Catalog data: 30 Nov 2026</span></div>
+</div>
+
+<section class="calendar-section">
+<h2 class="section">Week at a glance</h2>
+<div class="calendar-scroll"><div class="minical">
+<div class="cal-axis"><div class="cal-heading">GMT</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt">08:00</div><div class="cal-hour" style="top: 32.73pt">09:00</div><div class="cal-hour" style="top: 65.45pt">10:00</div><div class="cal-hour" style="top: 98.18pt">11:00</div><div class="cal-hour" style="top: 130.91pt">12:00</div><div class="cal-hour" style="top: 163.64pt">13:00</div><div class="cal-hour" style="top: 196.36pt">14:00</div><div class="cal-hour" style="top: 229.09pt">15:00</div><div class="cal-hour" style="top: 261.82pt">16:00</div><div class="cal-hour" style="top: 294.55pt">17:00</div><div class="cal-hour" style="top: 327.27pt">18:00</div>
+</div></div>
+<div class="cal-day"><div class="cal-heading">Mon 08</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1784233534064001yTZx" title="TECSEC-2002 — Architecting Security for a Zero Trust Future" style="top: 24.55pt; height: 147.27pt; left: 1.0%; width: 98.0%">
+<strong>TECSEC-2002</strong><time>08:45–13:15</time></a><a class="cal-block narrow" href="#1784233534741001yIEA" title="TECSEC-3103 — From Solid ISE to Network Segmentation - Laying the Foundation for an End-to-End Zero Trust Architecture" style="top: 196.36pt; height: 147.27pt; left: 1.0%; width: 48.0%">
+<strong>TECSEC-3103</strong><time>14:00–18:30</time></a><a class="cal-block narrow" href="#1784307301660001OLaE" title="TECSEC-3306 — Cisco Secure Access: Mastering SSE Architecture and Design" style="top: 196.36pt; height: 147.27pt; left: 51.0%; width: 48.0%">
+<strong>TECSEC-3306</strong><time>14:00–18:30</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Tue 09</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948303952001kyPm" title="BRKSEC-2176 — Keeping Up with Zero Trust" style="top: 204.55pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2176</strong><time>14:15–15:45</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Wed 10</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948303159001k8Os" title="BRKSEC-2118 — Cisco Secure Access in the Real World: Architecture, Integrations, and Design Best Practices" style="top: 16.36pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2118</strong><time>08:30–10:00</time></a><a class="cal-block" href="#1782232314678001BKEp" title="BRKSEC-2537 — Not a Myth or a Fable: A Strategic Approach to Effective Segmentation" style="top: 163.64pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2537</strong><time>13:00–14:30</time></a><a class="cal-block" href="#1785948305235001kVWo" title="BRKSEC-2285 — The Latest in Cisco Secure Access (SSE) Innovation" style="top: 237.27pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2285</strong><time>15:15–16:15</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Thu 11</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948303215001krZT" title="BRKSEC-2131 — Secure Access Hybrid Zero Trust Architecture (ZTA) with Cisco Secure Firewall: Enhancing Hybrid Workforce Security" style="top: 24.55pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2131</strong><time>08:45–09:45</time></a><a class="cal-block" href="#1785948306971001kaCk" title="BRKSEC-3707 — Advanced SGT - Multi Domain Context" style="top: 229.09pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-3707</strong><time>15:00–16:30</time></a><a class="cal-block" href="#1782233361340001QvuH" title="BRKSEC-2538 — Secure AI Without Slowing Innovation: Protecting Users, Models and Agents with Cisco Secure Access" style="top: 294.55pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2538</strong><time>17:00–18:00</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Fri 12</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948305972001kVHv" title="BRKSEC-2857 — Add Visibility to Your S(A)SE with ThousandEyes" style="top: 130.91pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKSEC-2857</strong><time>12:00–13:00</time></a>
+
+</div></div>
+</div></div>
+<p class="cal-note">Local London time. Simultaneous sessions appear side by side. Click a code to open its detailed description. This is a learning map, not a reserved agenda.</p>
+
+</section>
+
+<h2 class="section sessions-heading">Sessions</h2>
+<div class="session" id="1784233534064001yTZx">
+<div class="shead">
+<div class="tagline"><span class="session-code">TECSEC-2002</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Technical Seminar · 270 min</span></div>
+<h3>Architecting Security for a Zero Trust Future</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Mon 08 Feb, 08:45–13:15 · IBO - Greenwich Room 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Zero Trust</span><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECSEC-2002">https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECSEC-2002</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>With the ever increasing pressures on businesses, from mobile users, IoT and dynamic workloads, a more holistic approach towards security is needed. This holistic approach in the form of Zero Trust (ZT) Security is an outcome that is highly desired by every CISO. In this Technical Seminar, you will learn what Zero Trust (ZT) Security Architecture really is, and how you can get on the ZT journey using the Cisco Security Architecture. We will discuss multiple security controls, as well as how they can be integrated together to form an end to end ZT security architecture. Using these solutions as an integrated architecture, we will demonstrate how we deliver on all three Zero Trust domains: Workforce, Workload and Workplace. Attendees will get an understanding of how to approach their own ZT security architecture journey using both trust-centric and threat-centric security technologies for visibility, segmentation and threat defense.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Jatin Sachdeva</b><br><span>Chief Security Architect - APJC, Cisco</span></div><div class="speaker"><b>Jerry Lin</b><br><span>Principal Solutions Engineer, Cisco</span></div></div>
+</div><div class="session" id="1784233534741001yIEA">
+<div class="shead">
+<div class="tagline"><span class="session-code">TECSEC-3103</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Technical Seminar · 270 min</span></div>
+<h3>From Solid ISE to Network Segmentation - Laying the Foundation for an End-to-End Zero Trust Architecture</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Mon 08 Feb, 14:00–18:30 · ICC Capital Suite 14</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Zero Trust</span><span class="chip">Enterprise Architecture</span><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECSEC-3103">https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECSEC-3103</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>In case you ever wondered how to start to implement an end-to-end Zero Trust architecture (ZTA) for any device type based on NIST or other frameworks, then this Technical Seminar is for you.</p><p>No matter which Zero Trust Architecture you may choose for your environment, a proper micro-segmentation is the foundation for all of them. We will show you how you can compliment ZTNA or SSE solutions with a ZTA using micro-segmentation, and achieve end-to-end segmentation based on TrustSec SGTs in your LAN, SD-WAN, branch, OT, and datacenter environments, including ACI and public cloud.</p><p>Since segmentation requires proper classification and visibility, we will also talk about ISE classification functions, continuous policy verification, automated threat containment, integration with stateful security control points, and other required or useful components of network segmentation.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Darrin Miller</b><br><span>DTME, Cisco</span></div><div class="speaker"><b>Manfred Brabec</b><br><span>Principal Solutions Engineer, Cisco</span></div></div>
+</div><div class="session" id="1784307301660001OLaE">
+<div class="shead">
+<div class="tagline"><span class="session-code">TECSEC-3306</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Technical Seminar · 270 min</span></div>
+<h3>Cisco Secure Access: Mastering SSE Architecture and Design</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Mon 08 Feb, 14:00–18:30 · IBO - Greenwich Room 1</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Secure Access</span><span class="chip">Zero Trust</span><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECSEC-3306">https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECSEC-3306</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>As hybrid work and cloud adoption accelerate, securing access is critical. This seminar provides an in-depth, &#34;Zero to Hero&#34; exploration of Cisco Secure Access. Attendees will dissect the architecture, core components, and security engines driving the solution. Beyond deployment, the session covers design strategies, SASE concepts and deep integrations with the Cisco portfolio. Gain access to expert-level insights and production-tested best practices not seen anywhere else.</p><p>You’ll leave this session with ideas to help you:</p><p>Design scalable, resilient Cisco Secure Access architectures grounded in Zero Trust</p><p>Optimize client connectivity and identity for seamless, secure Internet and Private Access</p><p>Implement advanced policies, AI and MCP Guardrails, and monitoring to enhance security posture and visibilit</p><p>Advanced experience in network security is expected.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Deniz Yildirim</b><br><span>Customer Delivery Architect, Cisco</span></div><div class="speaker"><b>Zaid AlKurdi</b><br><span>Customer Delivery Architect, Cisco</span></div></div>
+</div><div class="session" id="1785948303952001kyPm">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2176</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Keeping Up with Zero Trust</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 14:15–15:45 · ICC Capital Suite 12</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Zero Trust</span><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2176">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2176</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Enforcing Zero Trust least privilege access has failed to delivered a simple user experience. Come see the updated Zero Trust requirements that will help you get Zero Trust back on track. This session will cover the top most commonly deployed use cases (i.e. ZTNA) that spans from user to workload/data/application(north-south traffic) and workload/data/application to workload/data/application (east-west traffic). Demos of each use case showing the user access experience and the administrator&#39;s experience will be provided. Attendees will walk away understanding that the Zero Trust journey must include holistic access policies that span end-to-end.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Jatin Sachdeva</b><br><span>Chief Security Architect - APJC, Cisco</span></div></div>
+</div><div class="session" id="1785948303159001k8Os">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2118</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Cisco Secure Access in the Real World: Architecture, Integrations, and Design Best Practices</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 08:30–10:00 · George V Room 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SASE</span><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2118">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2118</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Cisco Secure Access is rapidly becoming the core of many organizations’ secure connectivity strategy - replacing legacy VPNs, converging multiple SSE capabilities, and enabling Zero Trust across hybrid workforces and multi-cloud environments. Achieving a robust, future-ready deployment requires more than turning features on; it takes architectural insight and smart design choices. This session will share field-proven approaches from real-world Secure Access projects and will dive deep into traffic acquisition methods and their trade-offs, walk through the latest SSE innovations, and discuss integration capabilities with key Cisco technologies. You’ll learn best practices for Day 0 design, Day 1 deployment, and Day 2 operations - all backed by real customer experiences, common pitfalls to avoid, and recommendations to make your SSE deployment a success.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Zaid AlKurdi</b><br><span>Customer Delivery Architect, Cisco</span></div></div>
+</div><div class="session" id="1782232314678001BKEp">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2537</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Not a Myth or a Fable: A Strategic Approach to Effective Segmentation</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 13:00–14:30 · George V Room 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Enterprise Architecture</span><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2537">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2537</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Network segmentation is hard: but it is something that we need to do. AI-driven attacks and tools such as Mythos and Fable and the associated explosion of vulnerabilities, just make the need for network segmentation even more important. This session will cover a data-driven approach on how to make your micro segmentation dreams a reality covering best practices in designing, verifying, validating and implementing your segmentation strategy.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Matthew Robertson</b><br><span>Distinguished Engineer, Cisco</span></div><div class="speaker"><b>Darrin Miller</b><br><span>DTME, Cisco</span></div></div>
+</div><div class="session" id="1785948305235001kVWo">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2285</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>The Latest in Cisco Secure Access (SSE) Innovation</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 15:15–16:15 · Victoria Room 6</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SASE</span><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2285">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2285</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Join us for a closer look into the latest innovations happpening around securing access for all your users and applications. Cisco Secure Access is a cloud-delivered, unified secure service edge, offering a complete secure internet and private access solution. We will take a closer look at the newest innovations in the entire security stack and applications of the latest AI and ML capabilities to help secure access and streamline management. Whether your environment has roaming users, branch users, or both - Cisco Secure Access can help enable a unified, consistent security experience for administrators and users alike.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Neil Patel</b><br><span>Engineering Product Manager, Cisco</span></div></div>
+</div><div class="session" id="1785948303215001krZT">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2131</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Secure Access Hybrid Zero Trust Architecture (ZTA) with Cisco Secure Firewall: Enhancing Hybrid Workforce Security</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 08:45–09:45 · ICC Capital Suite 17</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Security</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2131">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2131</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Explore how Cisco Secure Access integrates Hybrid Zero Trust Architecture (ZTA) with Cisco Secure Firewall to provide seamless, secure access for today’s hybrid workforce. Learn how this converged Security Service Edge (SSE) solution enforces Zero Trust principles by continuously validating user identity, device posture, and contextual risk to protect access to private applications from any user anywhere.</p><p>This session will cover the architecture and key innovations including unified ZTNA client, policy simplification through a unified cloud dashboard, and advanced threat protection. Attendees will gain practical insights on deploying hybrid ZTA with Cisco Secure Access and Secure Firewall to reduce attack surfaces, improve user experience, and simplify IT operations in a hybrid work environment.</p><p>Key Takeaways:</p><p>Understand the fundamentals of Hybrid ZTA and its role in securing hybrid workforces.</p><p>Learn how Cisco Secure Access and Secure Firewall converge to deliver comprehensive SSE capabilities including ZTNA, FWaaS, and threat protection.</p><p>Discover how continuous authentication and device posture assessment enhance security without compromising user experience.</p><p>See how unified policy management simplify administration and accelerate zero trust adoption.</p><p>Review real-world deployment scenarios, best practices and troubleshooting tips for integrating Cisco Secure Firewall with Secure Access hybrid ZTA.</p><p>This session is ideal for security architects, network engineers, and IT leaders looking to modernize their secure access strategy with Cisco’s latest hybrid zero trust innovations.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Apostolos Kouloukourgiotis</b><br><span>SASE Solutions Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948306971001kaCk">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-3707</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Advanced SGT - Multi Domain Context</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 15:00–16:30 · George V Room 4</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Identity Services</span><span class="chip">Secure Access</span><span class="chip">Security</span></div></dd>
+<dt>Also in</dt><dd>ISE</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-3707">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-3707</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>This session examines the use cases for Security Group Tags (SGTs) and how SGTs have evolved into the defacto language for security policy within Cisco and the industry. SGT uses software defined network abstractions to enable scaling of network security within enterprises for a unified Zero Trust Network Access solution. This session will review lower level design, configuration, monitoring and troubleshooting of SGTs and SGACLs applied to use cases like user/device segmentation, IaaS and SaaS policy controls as well malware mitigate Security Group technology will be discussed as applied to LAN, WLAN, WAN and Data Center networks. This session is aimed at Network/Network Security Specialists and Architects involved in designing and building advanced security solutions scenarios using Cisco network and security appliance deployment models. Attendees should be familiar with SGTs, Cisco routing, switching, wireless and security appliances at a conceptual level and a detail knowledge of one of those disciplines. Suggested prior sessions include sessions on the Identity Services Engine (ISE), SDA, Segmentation and network authentication (802.1X on wired and WLAN).</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Darrin Miller</b><br><span>DTME, Cisco</span></div></div>
+</div><div class="session" id="1782233361340001QvuH">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2538</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Secure AI Without Slowing Innovation: Protecting Users, Models and Agents with Cisco Secure Access</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 17:00–18:00 · Victoria Room 5</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">AI</span><span class="chip">SASE</span><span class="chip">Secure Access</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2538">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2538</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>In this session, explore how Cisco Secure Access provides a comprehensive framework for governing AI usage across users, applications, and agentic workflows. Learn how capabilities such as AI Access, AI Gateway, Model Context Protocol (MCP) Gateway, AI Supply Chain protection, and AI Semantic Inspection work together to discover AI usage, enforce policy, inspect prompts and responses, protect sensitive information, and secure interactions between AI agents and enterprise resources. Through practical demonstrations and real-world scenarios, you&#39;ll see how organizations can confidently embrace AI while maintaining Zero Trust principles, reducing data leakage risks, and ensuring responsible AI adoption.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Neil Patel</b><br><span>Engineering Product Manager, Cisco</span></div></div>
+</div><div class="session" id="1785948305972001kVHv">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKSEC-2857</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Add Visibility to Your S(A)SE with ThousandEyes</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Fri 12 Feb, 12:00–13:00 · George V Room 1</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SASE</span><span class="chip">ThousandEyes</span><span class="chip">Enterprise Architecture</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2857">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKSEC-2857</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Your organization operates multiple branches leveraging  Cisco Secure Access  and  Cisco SD-WAN . As your network and security infrastructure transitions to the  internet  and  cloud , concerns about  loss of control and visibility  arise. This session demonstrates how ThousandEyes delivers  Assurance  and  Digital Resilience  within your Security Service Edge ( SSE ) and Secure Access Service Edge ( SASE ) environments, helping you reduce mean-time-to-resolution ( MTTR ) and mean-time-to-innocence ( MTTI ) for network and application issues.</p><p>What You Will Learn</p><p>How to deploy and leverage ThousandEyes to assure your employees’ digital experience with SaaS and on-premises applications, regardless of their location - office, home, or abroad</p><p>How ThousandEyes Experience Insights, integrated within Cisco Secure Access, provides comprehensive visibility into endpoint, network, and application performance across your SD-WAN network</p><p>How to gain end-to-end visibility from branch offices to critical SaaS and collaboration applications, enabling IT teams to quickly isolate and resolve performance issues, reducing troubleshooting time and eliminating finger-pointing between teams and providers.</p><p>Audience Level</p><p>Intermediate. Attendees should have a basic understanding of ThousandEyes, Cisco Secure Access, or Cisco SD-WAN solutions.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Primoz Kolman</b><br><span>Principal Solutions Engineer, Cisco</span></div></div>
+</div>
+
+<div class="foot">Generated 30 Nov 2026 18:06 from the public Cisco Live session catalog. Sessions, times and rooms may change; check the catalog link before the event. Reservation is done on ciscolive.com.</div>
+</main>
+</body></html>

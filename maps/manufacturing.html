@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing – Cisco Live EMEA 2027</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --night: #07182D; --blue: #0A60FF; --cyan: #02C8FF; --pink: #FF007F; --orange: #FF9000;
+        --ink: #1B2A3D; --muted: #5B6B80; --line: #DCE3EE; --soft: #F3F6FB; --blue-soft: #EAF1FF;
+        --grad: linear-gradient(to right, #0A60FF, #02C8FF, #02C8FF, #FF007F, #FF9000); }
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt;
+       line-height: 1.45; color: var(--ink); margin: 0; background: #fff; }
+a { color: var(--blue); text-decoration: none; }
+
+/* Header */
+.hero { border: 1px solid var(--line); border-radius: 15px; padding: 16pt 18pt 14pt; position: relative;
+        overflow: hidden; margin-bottom: 14pt; background: #fff; }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5pt; background: var(--grad); }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
+           margin: 4pt 0 0; }
+h1 { font-size: 26pt; line-height: 1.1; font-weight: 800; color: var(--night); margin: 4pt 0 6pt;
+     letter-spacing: -.01em; }
+.crumb { font-size: 9.5pt; color: var(--muted); margin: 0 0 10pt; }
+.crumb b { color: var(--night); font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 5pt; }
+.pill { display: inline-block; border-radius: 32px; padding: 2.5pt 9pt; font-size: 8pt; font-weight: 600;
+        background: var(--blue-soft); color: var(--night); white-space: nowrap; }
+.pill.strong { background: var(--night); color: #fff; }
+
+/* Section titles */
+h2.section { font-size: 13pt; font-weight: 800; color: var(--night); margin: 16pt 0 8pt; display: flex;
+             align-items: center; gap: 8pt; }
+h2.section::after { content: ""; flex: 1; height: 2pt; border-radius: 2pt; background: var(--grad); opacity: .85; }
+
+/* Static mini-calendar: common time scale, one column per event day. */
+.calendar-section { break-inside: avoid; }
+.minical { display: grid; grid-template-columns: 30pt repeat(5, minmax(0, 1fr));
+           border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cal-axis, .cal-day { min-width: 0; }
+.cal-day { border-left: 1px solid var(--line); }
+.cal-heading { height: 28pt; display: flex; align-items: center; justify-content: center;
+               background: var(--soft); color: var(--night); font-size: 8pt; font-weight: 700; }
+.cal-track { height: 360pt; position: relative; background: #fff; }
+.cal-hour { position: absolute; left: 0; right: 0; border-top: 1px solid #E8EDF5; }
+.cal-axis .cal-hour { border: 0; text-align: right; padding-right: 4pt;
+                      color: var(--muted); font-size: 6.5pt; transform: translateY(-50%); }
+.cal-block { position: absolute; display: block; padding: 4pt 3pt; border-radius: 6px;
+             border: 1px solid #ADC5EF; border-left: 2pt solid var(--blue);
+             background: var(--blue-soft); color: var(--night); overflow: hidden; }
+.cal-block strong { display: block; font-size: 6.5pt; font-weight: 800; white-space: nowrap;
+                    color: var(--night); letter-spacing: -.02em; }
+.cal-block time { display: block; font-size: 6pt; line-height: 1.4; color: #34465E; }
+.cal-block.narrow { padding-left: 2pt; padding-right: 2pt; }
+.cal-block.narrow strong { font-size: 5pt; letter-spacing: -.03em; }
+.cal-block.narrow time { font-size: 5.5pt; }
+.cal-empty { padding: 12pt 4pt; text-align: center; font-size: 7pt; color: var(--muted); }
+.cal-note { font-size: 7.5pt; color: var(--muted); margin: 6pt 0 10pt; }
+.walkin { font-size: 8pt; color: var(--night); }
+.sessions-heading { break-before: page; }
+
+/* Levels */
+.lvl { display: inline-block; border-radius: 32px; padding: 1pt 7pt; font-size: 7.4pt; font-weight: 700;
+       border: 1px solid currentColor; white-space: nowrap; }
+.lvl-1 { color: #0B8FB8; } .lvl-2 { color: var(--blue); } .lvl-3 { color: #D6006B; } .lvl-0 { color: var(--muted); }
+
+/* Session cards */
+.session { border: 1px solid var(--line); border-radius: 12px; padding: 11pt 13pt 10pt; margin: 0 0 9pt;
+           position: relative; overflow: hidden; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.session::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5pt;
+                   background: linear-gradient(to bottom, #0A60FF, #02C8FF); }
+.shead { break-inside: avoid; break-after: avoid; }
+.tagline { display: flex; align-items: center; gap: 5pt; margin-bottom: 4pt; }
+.session-code { display: inline-block; border-radius: 32px; padding: 1.5pt 8pt; font-size: 7.8pt; font-weight: 700;
+        background: var(--blue); color: #fff; letter-spacing: .03em; }
+.type { font-size: 7.8pt; font-weight: 600; color: var(--muted); }
+h3 { font-size: 12pt; line-height: 1.25; font-weight: 700; color: var(--night); margin: 0 0 7pt; }
+.facts { display: grid; grid-template-columns: 52pt 1fr; gap: 2pt 8pt; font-size: 8.3pt; margin: 0 0 7pt;
+         background: var(--soft); border-radius: 10px; padding: 6pt 9pt; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.facts dd.when { font-weight: 600; color: var(--night); }
+.chips { display: flex; flex-wrap: wrap; gap: 3pt; }
+.chip { border-radius: 32px; padding: 0.5pt 6.5pt; font-size: 7.5pt; background: #fff; border: 1px solid var(--line); }
+.abstract p { margin: 0 0 5pt; text-align: justify; }
+.session-description { margin: 8pt 0; }
+.session-description summary { cursor: pointer; color: var(--night); font-weight: 600;
+                               padding: 5pt 0; }
+.session-description summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.session-description[open] summary { margin-bottom: 5pt; }
+.label { font-size: 7.6pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .1em;
+         margin: 7pt 0 3pt; }
+.speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 12pt; }
+.speaker { break-inside: avoid; font-size: 8.5pt; }
+.speaker b { font-weight: 700; color: var(--night); }
+.speaker span { color: var(--muted); }
+
+.foot { margin-top: 14pt; font-size: 7.8pt; color: var(--muted); padding-top: 7pt; position: relative; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2pt; border-radius: 2pt;
+                background: var(--grad); }
+@media screen {
+  body { font-size: 15px; }
+  .document { max-width: 1060px; margin: 0 auto; padding: 0 24px 40px; }
+  .hero { margin-top: 16px; }
+  .calendar-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .minical { min-width: 820px; }
+  .cal-block strong { font-size: 10px; }
+  .cal-block time { font-size: 9px; }
+  .cal-block.narrow strong { font-size: 9px; }
+  .cal-block.narrow time { font-size: 8px; }
+  .session { padding: 22px; margin-bottom: 20px; }
+  .session h3 { font-size: 22px; }
+  .facts { font-size: 14px; grid-template-columns: 75px minmax(0, 1fr); }
+  .facts dd { overflow-wrap: anywhere; }
+  .abstract p { text-align: left; }
+  .speaker { font-size: 14px; }
+  .tagline { flex-wrap: wrap; }
+  .session-code { color: #fff; }
+  .sessions-heading { margin-top: 32px; }
+}
+@media screen and (max-width: 600px) {
+  .document { padding-inline: 16px; }
+  .speakers { grid-template-columns: 1fr; }
+  .session { padding: 18px 14px; }
+}
+@media print {
+  .map-toolbar { display: none; }
+  .calendar-scroll { overflow: visible; }
+}
+</style></head><body>
+<nav class="map-toolbar container" aria-label="Learning map navigation">
+<a href="../index.html">← All learning maps</a>
+<a class="download-button" href="../pdf/manufacturing.pdf" download>Download PDF ↓</a>
+</nav>
+<main class="document">
+<div class="hero">
+<p class="eyebrow">Cisco Live EMEA 2027 · Learning Map</p>
+<h1>Manufacturing</h1>
+<p class="crumb">Industrial Internet of Things › <b>Manufacturing</b></p>
+<div class="pills"><span class="pill strong">7 sessions</span><span class="pill">London, 8–12 February 2027</span>
+<span class="pill">Local London time (Europe/London)</span><span class="pill">Catalog data: 30 Nov 2026</span></div>
+</div>
+
+<section class="calendar-section">
+<h2 class="section">Week at a glance</h2>
+<div class="calendar-scroll"><div class="minical">
+<div class="cal-axis"><div class="cal-heading">GMT</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt">08:00</div><div class="cal-hour" style="top: 32.73pt">09:00</div><div class="cal-hour" style="top: 65.45pt">10:00</div><div class="cal-hour" style="top: 98.18pt">11:00</div><div class="cal-hour" style="top: 130.91pt">12:00</div><div class="cal-hour" style="top: 163.64pt">13:00</div><div class="cal-hour" style="top: 196.36pt">14:00</div><div class="cal-hour" style="top: 229.09pt">15:00</div><div class="cal-hour" style="top: 261.82pt">16:00</div><div class="cal-hour" style="top: 294.55pt">17:00</div><div class="cal-hour" style="top: 327.27pt">18:00</div>
+</div></div>
+<div class="cal-day"><div class="cal-heading">Mon 08</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785204565141001aKWL" title="TECIIOT-2508 — Manufacturing Network Architecture: Ask the Architect" style="top: 204.55pt; height: 147.27pt; left: 1.0%; width: 98.0%">
+<strong>TECIIOT-2508</strong><time>14:15–18:45</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Tue 09</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948326553001k2VD" title="IBOIIOT-1001 — Designing Resilient IIoT Networks: Hands-On with 3D Printed Devices" style="top: 122.73pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>IBOIIOT-1001</strong><time>11:45–12:45</time></a><a class="cal-block" href="#1783935489936001SyD0" title="BRKIIOT-2231 — AI In Manufacturing: Vibe Code The Shopfloor" style="top: 188.18pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKIIOT-2231</strong><time>13:45–14:45</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Wed 10</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948293205001kyWB" title="BRKIIOT-2720 — The Future of Manufacturing: Secure, Reliable, AI-Ready Network Architecture" style="top: 16.36pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKIIOT-2720</strong><time>08:30–10:00</time></a><a class="cal-block" href="#1785700716500001U5ET" title="BRKIIOT-2895 — Cisco Catalyst Center for OT: What&#39;s New ? - Automate, Secure and Operate at Scale" style="top: 237.27pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKIIOT-2895</strong><time>15:15–16:15</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Thu 11</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785202643181001AvgO" title="BRKIIOT-2506 — One Network for the Modern Factory" style="top: 286.36pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKIIOT-2506</strong><time>16:45–18:15</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Fri 12</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785163417006001RTOY" title="IBOIIOT-2475 — Redundant but Still Down: Designing and Troubleshooting MRP, REP, PRP on Cisco Industrial Ethernet Switches" style="top: 81.82pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>IBOIIOT-2475</strong><time>10:30–11:30</time></a>
+
+</div></div>
+</div></div>
+<p class="cal-note">Local London time. Simultaneous sessions appear side by side. Click a code to open its detailed description. This is a learning map, not a reserved agenda.</p>
+
+</section>
+
+<h2 class="section sessions-heading">Sessions</h2>
+<div class="session" id="1785204565141001aKWL">
+<div class="shead">
+<div class="tagline"><span class="session-code">TECIIOT-2508</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Technical Seminar · 270 min</span></div>
+<h3>Manufacturing Network Architecture: Ask the Architect</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Mon 08 Feb, 14:15–18:45 · Trinity Room 1</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Industrial IoT</span></div></dd>
+<dt>Also in</dt><dd>Industrial IoT</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECIIOT-2508">https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECIIOT-2508</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Every manufacturing network is different. The challenge isn&#39;t choosing technologies—it&#39;s making the right design decisions. This Technical Seminar opens the design conversations manufacturing architects have every day. When does NAT simplify brownfield integration? How do you recognize when Spanning Tree is causing more problems than it&#39;s solving? Should timing be factory-wide or limited to islands? When does a fabric solve real operational problems, and when does it simply add complexity? How should PROFINET, EtherNet/IP, machine vision, and AI shape the network architecture? Rather than presenting a single reference architecture, we&#39;ll work through real design scenarios, compare architectural approaches, and discuss the tradeoffs behind each decision. Audience questions are encouraged and will help drive the discussion throughout the session.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Erika Franco</b><br><span>Solutions Architect, Cisco</span></div><div class="speaker"><b>Peter Malic</b><br><span>Industrial IOT Systems Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948326553001k2VD">
+<div class="shead">
+<div class="tagline"><span class="session-code">IBOIIOT-1001</span><span class="lvl lvl-1">Introductory</span>
+<span class="type">Interactive Breakout · 60 min</span></div>
+<h3>Designing Resilient IIoT Networks: Hands-On with 3D Printed Devices</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 11:45–12:45 · IBO - Trinity Room 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Industrial IoT</span><span class="chip">Security</span><span class="chip">Switching</span></div></dd>
+<dt>Also in</dt><dd>Industrial IoT, Networking, Secure Networking Innovations for the AI Era</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOIIOT-1001">https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOIIOT-1001</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Step into the future of industrial connectivity with this interactive, hands-on session focused on IIoT (Industrial Internet of Things) network design. Attendees will utilize 3D printed network devices to build, visualize, and test robust industrial network architectures in real time. Learn how to apply essential industrial networking concepts to architect a multi-layered network, implement segmentation for improved security, and integrate cross-architecture solutions for enhanced visibility and virtualization.</p><p>Through guided exercises, you will:</p><p>Architect an industrial network using a layered approach, focusing on scalability and resilience</p><p>Apply segmentation techniques to secure critical assets and minimize risk</p><p>Explore practical security measures tailored for industrial environments</p><p>Place and configure monitoring and virtualization solutions within your network design to enable comprehensive visibility and efficient resource utilization</p><p>Experience the power of tactile learning with 3D printed network device models, bridging the gap between conceptual design and real-world deployment</p><p>By the end of this session, you will have hands-on experience building a secure, segmented, and visibility-enabled IIoT network architecture, empowering you to design and deploy industrial networks that are ready for tomorrow’s challenges.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Kevin Wood</b><br><span>Principle Solutions Engineer, Cisco</span></div><div class="speaker"><b>Arun Siddeswaran</b><br><span>Director, IIoT Solutions Engineering, Cisco</span></div></div>
+</div><div class="session" id="1783935489936001SyD0">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKIIOT-2231</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>AI In Manufacturing: Vibe Code The Shopfloor</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 13:45–14:45 · ICC Capital Suite 13</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">AI</span><span class="chip">Industrial IoT</span><span class="chip">Edge Computing</span></div></dd>
+<dt>Also in</dt><dd>Industrial IoT</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKIIOT-2231">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKIIOT-2231</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Modern production environments demand real-time communication and robust security, making shopfloors an ideal setting for edge computing. Integrating AI at the edge is no longer a luxury but a necessity for achieving operational agility and responsiveness in industrial settings.​ This session explores the translation from business requirements to deployable containerized applications on Cisco IOS-XE platforms. Attendees will discover how to leverage scalable architectures to manage distributed workloads efficiently.​ Basic knowledge of containerization and Cisco networking fundamentals is recommended.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Elena Maria Leidinger</b><br><span>Solutions Engineer, Cisco</span></div><div class="speaker"><b>Steffen Maier</b><br><span>Solutions Engineer, Cisco</span></div><div class="speaker"><b>Ramona Burger</b><br><span>Solutions Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948293205001kyWB">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKIIOT-2720</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>The Future of Manufacturing: Secure, Reliable, AI-Ready Network Architecture</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 08:30–10:00 · Greenwich Room 4</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SD-WAN</span><span class="chip">Industrial IoT</span><span class="chip">Switching</span></div></dd>
+<dt>Also in</dt><dd>Industrial IoT</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKIIOT-2720">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKIIOT-2720</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Dive into validated AI-ready, reliable and secure industrial architectures in our expert-led session. Discover the latest Cisco innovations in Industrial Switching and Ultra Reliable Wireless Backhaul, and learn how the Cisco Connected Factory solution enables industrial companies to build a unified, converged, and rugged network connecting plant operations with business systems. This provides a foundation for AI, industrial wireless for AGVs/AMRs, and cybersecurity initiatives.</p><p>Enriched with technical insights on validated reference architectures, best practices, and real-world case studies, this session is tailored for customers developing network solutions for control networks in manufacturing and other industrial environments, aiming to enhance visibility, increase efficiency, and strengthen security with a defense-in-depth approach. Join us to shape the future of your company&#39;s network architecture.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Alice Masini</b><br><span>Engineering Product Manager, Cisco</span></div><div class="speaker"><b>Arun Siddeswaran</b><br><span>Director, IIoT Solutions Engineering, Cisco</span></div><div class="speaker"><b>Manmeet Singh</b><br><span>Director Product Management, Cisco</span></div></div>
+</div><div class="session" id="1785700716500001U5ET">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKIIOT-2895</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Cisco Catalyst Center for OT: What&#39;s New ? - Automate, Secure and Operate at Scale</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 15:15–16:15 · George V Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Cisco Catalyst Center</span><span class="chip">Industrial IoT</span><span class="chip">Network Management</span></div></dd>
+<dt>Also in</dt><dd>Industrial IoT, Utilities</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKIIOT-2895">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKIIOT-2895</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Industrial networks need stronger OT/IT separation, simpler access, and faster recovery. In this session, we explore the latest Cisco Catalyst Center innovations for Catalyst Industrial Ethernet (IE) switching and how they apply to real-world OT deployments. Topics include site-based RBAC for OT/IT isolation, streamlined REP/MRP configuration, SD-card-based RMA, and secure remote access. We also show how Catalyst Center automation workflows simplify deployment and enable edge apps—Cyber Vision, SEA, and ThousandEyes—for OT security, connectivity, and visibility at the industrial edge.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Krishna S Diwakar</b><br><span>Technical Marketing Engineer Technical Leader, Cisco</span></div></div>
+</div><div class="session" id="1785202643181001AvgO">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKIIOT-2506</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>One Network for the Modern Factory</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 16:45–18:15 · ICC Capital Suite 11</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Industrial IoT</span></div></dd>
+<dt>Also in</dt><dd>Industrial IoT</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKIIOT-2506">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKIIOT-2506</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Manufacturing networks are evolving to support new applications, converged operations, and increasing connectivity beyond the factory floor. As these requirements grow, architects face new decisions around network architecture, resiliency, security, mobility, and operations while continuing to meet the demanding requirements of industrial control. This intermediate breakout explores the architectural approaches and Cisco technologies used to address these challenges. Through practical manufacturing examples, we&#39;ll discuss when different design choices make sense, from traditional industrial Ethernet to software-defined fabrics, industrial wireless, and secure IT/OT integration, helping you understand how modern manufacturing requirements translate into network architecture.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Erika Franco</b><br><span>Solutions Architect, Cisco</span></div></div>
+</div><div class="session" id="1785163417006001RTOY">
+<div class="shead">
+<div class="tagline"><span class="session-code">IBOIIOT-2475</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Interactive Breakout · 60 min</span></div>
+<h3>Redundant but Still Down: Designing and Troubleshooting MRP, REP, PRP on Cisco Industrial Ethernet Switches</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Fri 12 Feb, 10:30–11:30 · IBO - Albert Room 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Industrial IoT</span><span class="chip">Switching</span></div></dd>
+<dt>Also in</dt><dd>Industrial IoT, Utilities</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOIIOT-2475">https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOIIOT-2475</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>A redundant topology does not guarantee a resilient production network. This session shows how MRP, REP, PRP and other redundancy protocols behave in Cisco Industrial Ethernet deployments and how to select, configure, and validate them for brownfield and greenfield environments. Follow controlled link, node, configuration, and path failures using topology analysis, switch state, syslogs, counters, and packet captures. Learn to identify healthy protocol behavior, diagnose ring-role and VLAN errors, investigate asymmetric PRP paths, and verify recovery before commissioning. Leave with a repeatable troubleshooting workflow that reduces MTTR and helps prevent recurring production outages.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Jaswanth D K</b><br><span>Software Engineer, Cisco</span></div></div>
+</div>
+
+<div class="foot">Generated 30 Nov 2026 18:05 from the public Cisco Live session catalog. Sessions, times and rooms may change; check the catalog link before the event. Reservation is done on ciscolive.com.</div>
+</main>
+</body></html>

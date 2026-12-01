@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dive into Cisco Secure Routers – Cisco Live EMEA 2027</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --night: #07182D; --blue: #0A60FF; --cyan: #02C8FF; --pink: #FF007F; --orange: #FF9000;
+        --ink: #1B2A3D; --muted: #5B6B80; --line: #DCE3EE; --soft: #F3F6FB; --blue-soft: #EAF1FF;
+        --grad: linear-gradient(to right, #0A60FF, #02C8FF, #02C8FF, #FF007F, #FF9000); }
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt;
+       line-height: 1.45; color: var(--ink); margin: 0; background: #fff; }
+a { color: var(--blue); text-decoration: none; }
+
+/* Header */
+.hero { border: 1px solid var(--line); border-radius: 15px; padding: 16pt 18pt 14pt; position: relative;
+        overflow: hidden; margin-bottom: 14pt; background: #fff; }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5pt; background: var(--grad); }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
+           margin: 4pt 0 0; }
+h1 { font-size: 26pt; line-height: 1.1; font-weight: 800; color: var(--night); margin: 4pt 0 6pt;
+     letter-spacing: -.01em; }
+.crumb { font-size: 9.5pt; color: var(--muted); margin: 0 0 10pt; }
+.crumb b { color: var(--night); font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 5pt; }
+.pill { display: inline-block; border-radius: 32px; padding: 2.5pt 9pt; font-size: 8pt; font-weight: 600;
+        background: var(--blue-soft); color: var(--night); white-space: nowrap; }
+.pill.strong { background: var(--night); color: #fff; }
+
+/* Section titles */
+h2.section { font-size: 13pt; font-weight: 800; color: var(--night); margin: 16pt 0 8pt; display: flex;
+             align-items: center; gap: 8pt; }
+h2.section::after { content: ""; flex: 1; height: 2pt; border-radius: 2pt; background: var(--grad); opacity: .85; }
+
+/* Static mini-calendar: common time scale, one column per event day. */
+.calendar-section { break-inside: avoid; }
+.minical { display: grid; grid-template-columns: 30pt repeat(5, minmax(0, 1fr));
+           border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cal-axis, .cal-day { min-width: 0; }
+.cal-day { border-left: 1px solid var(--line); }
+.cal-heading { height: 28pt; display: flex; align-items: center; justify-content: center;
+               background: var(--soft); color: var(--night); font-size: 8pt; font-weight: 700; }
+.cal-track { height: 360pt; position: relative; background: #fff; }
+.cal-hour { position: absolute; left: 0; right: 0; border-top: 1px solid #E8EDF5; }
+.cal-axis .cal-hour { border: 0; text-align: right; padding-right: 4pt;
+                      color: var(--muted); font-size: 6.5pt; transform: translateY(-50%); }
+.cal-block { position: absolute; display: block; padding: 4pt 3pt; border-radius: 6px;
+             border: 1px solid #ADC5EF; border-left: 2pt solid var(--blue);
+             background: var(--blue-soft); color: var(--night); overflow: hidden; }
+.cal-block strong { display: block; font-size: 6.5pt; font-weight: 800; white-space: nowrap;
+                    color: var(--night); letter-spacing: -.02em; }
+.cal-block time { display: block; font-size: 6pt; line-height: 1.4; color: #34465E; }
+.cal-block.narrow { padding-left: 2pt; padding-right: 2pt; }
+.cal-block.narrow strong { font-size: 5pt; letter-spacing: -.03em; }
+.cal-block.narrow time { font-size: 5.5pt; }
+.cal-empty { padding: 12pt 4pt; text-align: center; font-size: 7pt; color: var(--muted); }
+.cal-note { font-size: 7.5pt; color: var(--muted); margin: 6pt 0 10pt; }
+.walkin { font-size: 8pt; color: var(--night); }
+.sessions-heading { break-before: page; }
+
+/* Levels */
+.lvl { display: inline-block; border-radius: 32px; padding: 1pt 7pt; font-size: 7.4pt; font-weight: 700;
+       border: 1px solid currentColor; white-space: nowrap; }
+.lvl-1 { color: #0B8FB8; } .lvl-2 { color: var(--blue); } .lvl-3 { color: #D6006B; } .lvl-0 { color: var(--muted); }
+
+/* Session cards */
+.session { border: 1px solid var(--line); border-radius: 12px; padding: 11pt 13pt 10pt; margin: 0 0 9pt;
+           position: relative; overflow: hidden; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.session::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5pt;
+                   background: linear-gradient(to bottom, #0A60FF, #02C8FF); }
+.shead { break-inside: avoid; break-after: avoid; }
+.tagline { display: flex; align-items: center; gap: 5pt; margin-bottom: 4pt; }
+.session-code { display: inline-block; border-radius: 32px; padding: 1.5pt 8pt; font-size: 7.8pt; font-weight: 700;
+        background: var(--blue); color: #fff; letter-spacing: .03em; }
+.type { font-size: 7.8pt; font-weight: 600; color: var(--muted); }
+h3 { font-size: 12pt; line-height: 1.25; font-weight: 700; color: var(--night); margin: 0 0 7pt; }
+.facts { display: grid; grid-template-columns: 52pt 1fr; gap: 2pt 8pt; font-size: 8.3pt; margin: 0 0 7pt;
+         background: var(--soft); border-radius: 10px; padding: 6pt 9pt; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.facts dd.when { font-weight: 600; color: var(--night); }
+.chips { display: flex; flex-wrap: wrap; gap: 3pt; }
+.chip { border-radius: 32px; padding: 0.5pt 6.5pt; font-size: 7.5pt; background: #fff; border: 1px solid var(--line); }
+.abstract p { margin: 0 0 5pt; text-align: justify; }
+.session-description { margin: 8pt 0; }
+.session-description summary { cursor: pointer; color: var(--night); font-weight: 600;
+                               padding: 5pt 0; }
+.session-description summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.session-description[open] summary { margin-bottom: 5pt; }
+.label { font-size: 7.6pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .1em;
+         margin: 7pt 0 3pt; }
+.speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 12pt; }
+.speaker { break-inside: avoid; font-size: 8.5pt; }
+.speaker b { font-weight: 700; color: var(--night); }
+.speaker span { color: var(--muted); }
+
+.foot { margin-top: 14pt; font-size: 7.8pt; color: var(--muted); padding-top: 7pt; position: relative; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2pt; border-radius: 2pt;
+                background: var(--grad); }
+@media screen {
+  body { font-size: 15px; }
+  .document { max-width: 1060px; margin: 0 auto; padding: 0 24px 40px; }
+  .hero { margin-top: 16px; }
+  .calendar-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .minical { min-width: 820px; }
+  .cal-block strong { font-size: 10px; }
+  .cal-block time { font-size: 9px; }
+  .cal-block.narrow strong { font-size: 9px; }
+  .cal-block.narrow time { font-size: 8px; }
+  .session { padding: 22px; margin-bottom: 20px; }
+  .session h3 { font-size: 22px; }
+  .facts { font-size: 14px; grid-template-columns: 75px minmax(0, 1fr); }
+  .facts dd { overflow-wrap: anywhere; }
+  .abstract p { text-align: left; }
+  .speaker { font-size: 14px; }
+  .tagline { flex-wrap: wrap; }
+  .session-code { color: #fff; }
+  .sessions-heading { margin-top: 32px; }
+}
+@media screen and (max-width: 600px) {
+  .document { padding-inline: 16px; }
+  .speakers { grid-template-columns: 1fr; }
+  .session { padding: 18px 14px; }
+}
+@media print {
+  .map-toolbar { display: none; }
+  .calendar-scroll { overflow: visible; }
+}
+</style></head><body>
+<nav class="map-toolbar container" aria-label="Learning map navigation">
+<a href="../index.html">← All learning maps</a>
+<a class="download-button" href="../pdf/dive-into-cisco-secure-routers.pdf" download>Download PDF ↓</a>
+</nav>
+<main class="document">
+<div class="hero">
+<p class="eyebrow">Cisco Live EMEA 2027 · Learning Map</p>
+<h1>Dive into Cisco Secure Routers</h1>
+<p class="crumb">Networking › <b>Dive into Cisco Secure Routers</b></p>
+<div class="pills"><span class="pill strong">6 sessions</span><span class="pill">London, 8–12 February 2027</span>
+<span class="pill">Local London time (Europe/London)</span><span class="pill">Catalog data: 30 Nov 2026</span></div>
+</div>
+
+<section class="calendar-section">
+<h2 class="section">Week at a glance</h2>
+<div class="calendar-scroll"><div class="minical">
+<div class="cal-axis"><div class="cal-heading">GMT</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt">08:00</div><div class="cal-hour" style="top: 40.0pt">09:00</div><div class="cal-hour" style="top: 80.0pt">10:00</div><div class="cal-hour" style="top: 120.0pt">11:00</div><div class="cal-hour" style="top: 160.0pt">12:00</div><div class="cal-hour" style="top: 200.0pt">13:00</div><div class="cal-hour" style="top: 240.0pt">14:00</div><div class="cal-hour" style="top: 280.0pt">15:00</div><div class="cal-hour" style="top: 320.0pt">16:00</div>
+</div></div>
+<div class="cal-day"><div class="cal-heading">Mon 08</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 40.0pt"></div><div class="cal-hour" style="top: 80.0pt"></div><div class="cal-hour" style="top: 120.0pt"></div><div class="cal-hour" style="top: 160.0pt"></div><div class="cal-hour" style="top: 200.0pt"></div><div class="cal-hour" style="top: 240.0pt"></div><div class="cal-hour" style="top: 280.0pt"></div><div class="cal-hour" style="top: 320.0pt"></div>
+
+<div class="cal-empty">No sessions</div>
+</div></div><div class="cal-day"><div class="cal-heading">Tue 09</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 40.0pt"></div><div class="cal-hour" style="top: 80.0pt"></div><div class="cal-hour" style="top: 120.0pt"></div><div class="cal-hour" style="top: 160.0pt"></div><div class="cal-hour" style="top: 200.0pt"></div><div class="cal-hour" style="top: 240.0pt"></div><div class="cal-hour" style="top: 280.0pt"></div><div class="cal-hour" style="top: 320.0pt"></div>
+<a class="cal-block" href="#1785948272804001kCSY" title="BRKARC-2886 — All You Need to Know about Forwarding on Cisco 8000 Series Secure Routers" style="top: 250.0pt; height: 60.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKARC-2886</strong><time>14:15–15:45</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Wed 10</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 40.0pt"></div><div class="cal-hour" style="top: 80.0pt"></div><div class="cal-hour" style="top: 120.0pt"></div><div class="cal-hour" style="top: 160.0pt"></div><div class="cal-hour" style="top: 200.0pt"></div><div class="cal-hour" style="top: 240.0pt"></div><div class="cal-hour" style="top: 280.0pt"></div><div class="cal-hour" style="top: 320.0pt"></div>
+
+<div class="cal-empty">No sessions</div>
+</div></div><div class="cal-day"><div class="cal-heading">Thu 11</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 40.0pt"></div><div class="cal-hour" style="top: 80.0pt"></div><div class="cal-hour" style="top: 120.0pt"></div><div class="cal-hour" style="top: 160.0pt"></div><div class="cal-hour" style="top: 200.0pt"></div><div class="cal-hour" style="top: 240.0pt"></div><div class="cal-hour" style="top: 280.0pt"></div><div class="cal-hour" style="top: 320.0pt"></div>
+<a class="cal-block" href="#1785948272635001kaFY" title="BRKARC-2416 — Branch Networking Transformed: AI Ready and Future-Proof with Cisco 8000 Series Secure Routers" style="top: 30.0pt; height: 40.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKARC-2416</strong><time>08:45–09:45</time></a><a class="cal-block narrow" href="#1785948272746001kcK2" title="BRKARC-2885 — Cisco 8000 Series Secure Router Architecture for Quantum-Safe WAN Aggregation" style="top: 90.0pt; height: 40.0pt; left: 1.0%; width: 48.0%">
+<strong>BRKARC-2885</strong><time>10:15–11:15</time></a><a class="cal-block narrow" href="#1785948308799001kauV" title="BRKTRS-2572 — Best Practices for Troubleshooting Cisco Catalyst 8000 Edge Platforms" style="top: 100.0pt; height: 60.0pt; left: 51.0%; width: 48.0%">
+<strong>BRKTRS-2572</strong><time>10:30–12:00</time></a><a class="cal-block" href="#1785948309093001kAYJ" title="BRKTRS-3475 — Automation and In-Depth Troubleshooting of Cisco Catalyst 8000, Cisco 8000 Series Secure Routers and SD-WAN Edge" style="top: 280.0pt; height: 60.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKTRS-3475</strong><time>15:00–16:30</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Fri 12</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 40.0pt"></div><div class="cal-hour" style="top: 80.0pt"></div><div class="cal-hour" style="top: 120.0pt"></div><div class="cal-hour" style="top: 160.0pt"></div><div class="cal-hour" style="top: 200.0pt"></div><div class="cal-hour" style="top: 240.0pt"></div><div class="cal-hour" style="top: 280.0pt"></div><div class="cal-hour" style="top: 320.0pt"></div>
+<a class="cal-block" href="#1785948289130001k4kD" title="BRKENT-2520 — Segment Routing Innovations in IOS XE" style="top: 120.0pt; height: 60.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKENT-2520</strong><time>11:00–12:30</time></a>
+
+</div></div>
+</div></div>
+<p class="cal-note">Local London time. Simultaneous sessions appear side by side. Click a code to open its detailed description. This is a learning map, not a reserved agenda.</p>
+
+</section>
+
+<h2 class="section sessions-heading">Sessions</h2>
+<div class="session" id="1785948272804001kCSY">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKARC-2886</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>All You Need to Know about Forwarding on Cisco 8000 Series Secure Routers</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 14:15–15:45 · ICC Capital Suite 7</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Enterprise Architecture</span><span class="chip">Routing</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKARC-2886">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKARC-2886</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Cisco 8000 Series Secure routers are the latest evolution of Cisco’s enterprise routing platforms.  Cisco 8000 Series Secure routers build on the strength of the previous Catalyst 8000, Catalyst 8500L, ASR 1000,  ISR 4000 and ISR1000 platforms.  Upper end Cisco 8500 Secure Router platforms still take advantage of the QFP ASIC.  Using the QFP platforms as a foundation, this session will cover the x86 based data forwarding plane of the Cisco 8400, 8300, 8200 and 8100 Secure Routers.  The session will be a deep dive into the specific behaviors and troubleshooting techniques in high utilization scenarios of the Cisco 8000 Secure Routers using QFP and x86.  We will go into the details of the load-based and flow-based architectures that are used on all the Cisco 8000 Secure Router platforms.   This deep dive will help attendees understand which platforms are optimal for their network, and how to best take advantage of layer 3 and layer 2 forwarding features.  Aspects of previous Catalyst 8000 Series Routers will also be addressed for historical reference and completeness.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Madhu Manusanipalli</b><br><span>Technical Marketing Engineering Technical Leader, Cisco</span></div></div>
+</div><div class="session" id="1785948272635001kaFY">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKARC-2416</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Branch Networking Transformed: AI Ready and Future-Proof with Cisco 8000 Series Secure Routers</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 08:45–09:45 · ICC Capital Suite 6</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SD-WAN</span><span class="chip">Routing</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKARC-2416">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKARC-2416</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>The branch is evolving from a simple connectivity point into a strategic platform for cloud services, distributed applications, AI workloads, and business-critical operations—making the tight integration of networking and security more important than ever. This session provides an overview of the Cisco 8000 Series Secure Routers, followed by a technical deep dive into the branch router portfolio—the 8100, 8200, and 8300 Series.</p><p>Learn how their architecture combines high-performance networking with built-in security, flexible connectivity, and operational efficiency. The session will also highlight recent portfolio enhancements, including licensing updates and innovations such as post-quantum cryptography, Cisco LiveProtect, and AI-ready WAN capabilities that are redefining the modern branch.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Piriyankaa Ravikumar</b><br><span>Product Manager, Cisco</span></div></div>
+</div><div class="session" id="1785948272746001kcK2">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKARC-2885</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Cisco 8000 Series Secure Router Architecture for Quantum-Safe WAN Aggregation</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 10:15–11:15 · ICC Capital Suite 17</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Quantum</span><span class="chip">Enterprise Architecture</span><span class="chip">Routing</span></div></dd>
+<dt>Also in</dt><dd>Dive into Post-Quantum Cryptography (PQC)</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKARC-2885">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKARC-2885</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Cisco 8600, 8500 and 8400 Series Secure Routers are purpose-built for Quantum-safe WAN aggregation. The session will start with platform architecture deep dive covering data plane and control plane operations, connectivity, and performance insights. Understanding the architecture benefits, we shall acquaint them with a variety of WAN aggregation and Campus Edge use-cases. You will learn how post-quantum cryptography (PQC) solutions can be leveraged for quantum-safe WAN aggregation to establish encryption, authentication, and secure boot capabilities. At the end, you will have bonus insights on advanced troubleshooting tools for these platforms.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Sumant Mali</b><br><span>Product Manager, Cisco</span></div></div>
+</div><div class="session" id="1785948308799001kauV">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKTRS-2572</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Best Practices for Troubleshooting Cisco Catalyst 8000 Edge Platforms</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 10:30–12:00 · Victoria Room 1</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SD-WAN</span><span class="chip">Enterprise Architecture</span><span class="chip">Routing</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKTRS-2572">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKTRS-2572</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>In this session, attendees will learn various techniques and tools used by Cisco TAC experts to diagnose Cisco Catalyst 8000 Edge Platforms effectively. The session is crafted to provide practical solutions to everyday challenges in the field, including common issues related to system performance and packet forwarding. Relevant serviceability capabilities that help reduce the time to identify the problem will be also covered. Attendees will walk away with actionable guidance that can be immediately implemented in their day-to-day job.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Michal Stanczyk</b><br><span>Technical Leader, Cisco</span></div></div>
+</div><div class="session" id="1785948309093001kAYJ">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKTRS-3475</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Automation and In-Depth Troubleshooting of Cisco Catalyst 8000, Cisco 8000 Series Secure Routers and SD-WAN Edge</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 15:00–16:30 · Victoria Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SD-WAN</span><span class="chip">Automation</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKTRS-3475">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKTRS-3475</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>In this session, we will analyze the architecture of Cisco Catalyst  8000 and Cisco 8000 series secure routers in autonomous or SD-WAN Edge mode. The audience will gain in-depth understanding of traffic forwarding and advanced feature processing. Using this knowledge, we will demonstrate practical network-wide troubleshooting:  problem isolation and root cause analysis on a live, feature-rich network involving routing, QoS, crypto, NAT etc.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Olivier Pelerin</b><br><span>Principal Engineer, Cisco</span></div><div class="speaker"><b>Frederic Detienne</b><br><span>Distinguished Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948289130001k4kD">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKENT-2520</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Segment Routing Innovations in IOS XE</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Fri 12 Feb, 11:00–12:30 · Victoria Room 1</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">IPv6</span><span class="chip">Routing</span><span class="chip">Service Provider</span></div></dd>
+<dt>Also in</dt><dd>Dive into Unified Branch Design</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENT-2520">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENT-2520</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Segment Routing is a key capability sought by Critical Network Infrastructure, global enterprises, and service provider networks today to build a &#39;Network as a Fabric&#39; for service creation. IOS XE Enterprise Routing platforms have long supported SR-MPLS alongside IPsec, NAT, firewall, and DPI capabilities for edge deployments. IOS XE software is now being enhanced with Segment Routing IPv6. This session will introduce SRv6 capabilities in enterprise routing products, highlight the top SRv6 use cases and solutions, and discuss the latest innovations in Cisco SD-WAN (overlay) and SRv6 (underlay) integration.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Jason Yang</b><br><span>Principal Technical Marketing Engineer, Cisco</span></div><div class="speaker"><b>Sumant Mali</b><br><span>Product Manager, Cisco</span></div></div>
+</div>
+
+<div class="foot">Generated 30 Nov 2026 18:06 from the public Cisco Live session catalog. Sessions, times and rooms may change; check the catalog link before the event. Reservation is done on ciscolive.com.</div>
+</main>
+</body></html>

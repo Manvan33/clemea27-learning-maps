@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching – Cisco Live EMEA 2027</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --night: #07182D; --blue: #0A60FF; --cyan: #02C8FF; --pink: #FF007F; --orange: #FF9000;
+        --ink: #1B2A3D; --muted: #5B6B80; --line: #DCE3EE; --soft: #F3F6FB; --blue-soft: #EAF1FF;
+        --grad: linear-gradient(to right, #0A60FF, #02C8FF, #02C8FF, #FF007F, #FF9000); }
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt;
+       line-height: 1.45; color: var(--ink); margin: 0; background: #fff; }
+a { color: var(--blue); text-decoration: none; }
+
+/* Header */
+.hero { border: 1px solid var(--line); border-radius: 15px; padding: 16pt 18pt 14pt; position: relative;
+        overflow: hidden; margin-bottom: 14pt; background: #fff; }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5pt; background: var(--grad); }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
+           margin: 4pt 0 0; }
+h1 { font-size: 26pt; line-height: 1.1; font-weight: 800; color: var(--night); margin: 4pt 0 6pt;
+     letter-spacing: -.01em; }
+.crumb { font-size: 9.5pt; color: var(--muted); margin: 0 0 10pt; }
+.crumb b { color: var(--night); font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 5pt; }
+.pill { display: inline-block; border-radius: 32px; padding: 2.5pt 9pt; font-size: 8pt; font-weight: 600;
+        background: var(--blue-soft); color: var(--night); white-space: nowrap; }
+.pill.strong { background: var(--night); color: #fff; }
+
+/* Section titles */
+h2.section { font-size: 13pt; font-weight: 800; color: var(--night); margin: 16pt 0 8pt; display: flex;
+             align-items: center; gap: 8pt; }
+h2.section::after { content: ""; flex: 1; height: 2pt; border-radius: 2pt; background: var(--grad); opacity: .85; }
+
+/* Static mini-calendar: common time scale, one column per event day. */
+.calendar-section { break-inside: avoid; }
+.minical { display: grid; grid-template-columns: 30pt repeat(5, minmax(0, 1fr));
+           border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cal-axis, .cal-day { min-width: 0; }
+.cal-day { border-left: 1px solid var(--line); }
+.cal-heading { height: 28pt; display: flex; align-items: center; justify-content: center;
+               background: var(--soft); color: var(--night); font-size: 8pt; font-weight: 700; }
+.cal-track { height: 360pt; position: relative; background: #fff; }
+.cal-hour { position: absolute; left: 0; right: 0; border-top: 1px solid #E8EDF5; }
+.cal-axis .cal-hour { border: 0; text-align: right; padding-right: 4pt;
+                      color: var(--muted); font-size: 6.5pt; transform: translateY(-50%); }
+.cal-block { position: absolute; display: block; padding: 4pt 3pt; border-radius: 6px;
+             border: 1px solid #ADC5EF; border-left: 2pt solid var(--blue);
+             background: var(--blue-soft); color: var(--night); overflow: hidden; }
+.cal-block strong { display: block; font-size: 6.5pt; font-weight: 800; white-space: nowrap;
+                    color: var(--night); letter-spacing: -.02em; }
+.cal-block time { display: block; font-size: 6pt; line-height: 1.4; color: #34465E; }
+.cal-block.narrow { padding-left: 2pt; padding-right: 2pt; }
+.cal-block.narrow strong { font-size: 5pt; letter-spacing: -.03em; }
+.cal-block.narrow time { font-size: 5.5pt; }
+.cal-empty { padding: 12pt 4pt; text-align: center; font-size: 7pt; color: var(--muted); }
+.cal-note { font-size: 7.5pt; color: var(--muted); margin: 6pt 0 10pt; }
+.walkin { font-size: 8pt; color: var(--night); }
+.sessions-heading { break-before: page; }
+
+/* Levels */
+.lvl { display: inline-block; border-radius: 32px; padding: 1pt 7pt; font-size: 7.4pt; font-weight: 700;
+       border: 1px solid currentColor; white-space: nowrap; }
+.lvl-1 { color: #0B8FB8; } .lvl-2 { color: var(--blue); } .lvl-3 { color: #D6006B; } .lvl-0 { color: var(--muted); }
+
+/* Session cards */
+.session { border: 1px solid var(--line); border-radius: 12px; padding: 11pt 13pt 10pt; margin: 0 0 9pt;
+           position: relative; overflow: hidden; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.session::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5pt;
+                   background: linear-gradient(to bottom, #0A60FF, #02C8FF); }
+.shead { break-inside: avoid; break-after: avoid; }
+.tagline { display: flex; align-items: center; gap: 5pt; margin-bottom: 4pt; }
+.session-code { display: inline-block; border-radius: 32px; padding: 1.5pt 8pt; font-size: 7.8pt; font-weight: 700;
+        background: var(--blue); color: #fff; letter-spacing: .03em; }
+.type { font-size: 7.8pt; font-weight: 600; color: var(--muted); }
+h3 { font-size: 12pt; line-height: 1.25; font-weight: 700; color: var(--night); margin: 0 0 7pt; }
+.facts { display: grid; grid-template-columns: 52pt 1fr; gap: 2pt 8pt; font-size: 8.3pt; margin: 0 0 7pt;
+         background: var(--soft); border-radius: 10px; padding: 6pt 9pt; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.facts dd.when { font-weight: 600; color: var(--night); }
+.chips { display: flex; flex-wrap: wrap; gap: 3pt; }
+.chip { border-radius: 32px; padding: 0.5pt 6.5pt; font-size: 7.5pt; background: #fff; border: 1px solid var(--line); }
+.abstract p { margin: 0 0 5pt; text-align: justify; }
+.session-description { margin: 8pt 0; }
+.session-description summary { cursor: pointer; color: var(--night); font-weight: 600;
+                               padding: 5pt 0; }
+.session-description summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.session-description[open] summary { margin-bottom: 5pt; }
+.label { font-size: 7.6pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .1em;
+         margin: 7pt 0 3pt; }
+.speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 12pt; }
+.speaker { break-inside: avoid; font-size: 8.5pt; }
+.speaker b { font-weight: 700; color: var(--night); }
+.speaker span { color: var(--muted); }
+
+.foot { margin-top: 14pt; font-size: 7.8pt; color: var(--muted); padding-top: 7pt; position: relative; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2pt; border-radius: 2pt;
+                background: var(--grad); }
+@media screen {
+  body { font-size: 15px; }
+  .document { max-width: 1060px; margin: 0 auto; padding: 0 24px 40px; }
+  .hero { margin-top: 16px; }
+  .calendar-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .minical { min-width: 820px; }
+  .cal-block strong { font-size: 10px; }
+  .cal-block time { font-size: 9px; }
+  .cal-block.narrow strong { font-size: 9px; }
+  .cal-block.narrow time { font-size: 8px; }
+  .session { padding: 22px; margin-bottom: 20px; }
+  .session h3 { font-size: 22px; }
+  .facts { font-size: 14px; grid-template-columns: 75px minmax(0, 1fr); }
+  .facts dd { overflow-wrap: anywhere; }
+  .abstract p { text-align: left; }
+  .speaker { font-size: 14px; }
+  .tagline { flex-wrap: wrap; }
+  .session-code { color: #fff; }
+  .sessions-heading { margin-top: 32px; }
+}
+@media screen and (max-width: 600px) {
+  .document { padding-inline: 16px; }
+  .speakers { grid-template-columns: 1fr; }
+  .session { padding: 18px 14px; }
+}
+@media print {
+  .map-toolbar { display: none; }
+  .calendar-scroll { overflow: visible; }
+}
+</style></head><body>
+<nav class="map-toolbar container" aria-label="Learning map navigation">
+<a href="../index.html">← All learning maps</a>
+<a class="download-button" href="../pdf/switching.pdf" download>Download PDF ↓</a>
+</nav>
+<main class="document">
+<div class="hero">
+<p class="eyebrow">Cisco Live EMEA 2027 · Learning Map</p>
+<h1>Switching</h1>
+<p class="crumb">Networking › <b>Switching</b></p>
+<div class="pills"><span class="pill strong">10 sessions</span><span class="pill">London, 8–12 February 2027</span>
+<span class="pill">Local London time (Europe/London)</span><span class="pill">Catalog data: 30 Nov 2026</span></div>
+</div>
+
+<section class="calendar-section">
+<h2 class="section">Week at a glance</h2>
+<div class="calendar-scroll"><div class="minical">
+<div class="cal-axis"><div class="cal-heading">GMT</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt">08:00</div><div class="cal-hour" style="top: 32.73pt">09:00</div><div class="cal-hour" style="top: 65.45pt">10:00</div><div class="cal-hour" style="top: 98.18pt">11:00</div><div class="cal-hour" style="top: 130.91pt">12:00</div><div class="cal-hour" style="top: 163.64pt">13:00</div><div class="cal-hour" style="top: 196.36pt">14:00</div><div class="cal-hour" style="top: 229.09pt">15:00</div><div class="cal-hour" style="top: 261.82pt">16:00</div><div class="cal-hour" style="top: 294.55pt">17:00</div><div class="cal-hour" style="top: 327.27pt">18:00</div>
+</div></div>
+<div class="cal-day"><div class="cal-heading">Mon 08</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+
+<div class="cal-empty">No sessions</div>
+</div></div><div class="cal-day"><div class="cal-heading">Tue 09</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948285624001k6Qn" title="BRKENS-1603 — Break the Silos: Simplifying Campus Switching with Cisco Cloud Control and AI Canvas" style="top: 188.18pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKENS-1603</strong><time>13:45–14:45</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Wed 10</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1782721823334001iSQt" title="BRKENS-2505 — Visibility to Enforcement: Governing the Network with Cisco C9000 Switches" style="top: 229.09pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKENS-2505</strong><time>15:00–16:30</time></a><a class="cal-block" href="#1785948285957001kC77" title="BRKENS-2095 — Designing Highly Available Networks using Catalyst 9000 Series Switches" style="top: 286.36pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKENS-2095</strong><time>16:45–18:15</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Thu 11</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948272296001kWOW" title="BRKARC-2092 — Cisco Catalyst 9000 Series, Cisco Silicon One, and IOS XE Architecture and Innovation" style="top: 16.36pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKARC-2092</strong><time>08:30–10:00</time></a><a class="cal-block" href="#1785948287054001k8NA" title="BRKENS-2817 — From Automation to Agentic Operations: Managing Catalyst 9000 Switches with Cisco Cloud Control" style="top: 122.73pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKENS-2817</strong><time>11:45–12:45</time></a><a class="cal-block narrow" href="#1785832069234001ZozP" title="BRKENS-2506 — Wake Up Your Switch: From Forgotten Features to Quick Wins" style="top: 163.64pt; height: 49.09pt; left: 1.0%; width: 48.0%">
+<strong>BRKENS-2506</strong><time>13:00–14:30</time></a><a class="cal-block narrow" href="#1785948308973001kzXb" title="BRKTRS-3090 — Troubleshooting the Cisco Catalyst 9000 Series Switches" style="top: 163.64pt; height: 49.09pt; left: 51.0%; width: 48.0%">
+<strong>BRKTRS-3090</strong><time>13:00–14:30</time></a><a class="cal-block" href="#1785948286342001kgwd" title="BRKENS-2609 — Campus Switching Innovations for Future Proofed Workspaces" style="top: 229.09pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKENS-2609</strong><time>15:00–16:30</time></a><a class="cal-block" href="#1785872540272001GgNS" title="BRKENS-2507 — All or Nothing: Atomic Operations with IOS XE to Modernize Enterprise Campus Configuration Workflows" style="top: 286.36pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKENS-2507</strong><time>16:45–18:15</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Fri 12</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948309036001kn86" title="BRKTRS-3091 — Troubleshooting Next-Generation C9000 Switches Powered by Silicon One" style="top: 32.73pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKTRS-3091</strong><time>09:00–10:30</time></a>
+
+</div></div>
+</div></div>
+<p class="cal-note">Local London time. Simultaneous sessions appear side by side. Click a code to open its detailed description. This is a learning map, not a reserved agenda.</p>
+
+</section>
+
+<h2 class="section sessions-heading">Sessions</h2>
+<div class="session" id="1785948285624001k6Qn">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKENS-1603</span><span class="lvl lvl-1">Introductory</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Break the Silos: Simplifying Campus Switching with Cisco Cloud Control and AI Canvas</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 13:45–14:45 · ICC Capital Suite 17</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Assurance</span><span class="chip">Network Management</span><span class="chip">Switching</span></div></dd>
+<dt>Also in</dt><dd>Cross Architecture, Operating with One Cisco Platform</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-1603">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-1603</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>In today’s complex IT environments, fragmentation across networking, security, observability, and collaboration domains slows down operations and increases risk. This session explores how Cisco Cloud Control with AI Canvas, transforms campus switching deployments by unifying management and operational workflows across multiple domains. Attendees will learn how Cisco Cloud Control provides a single pane of glass for managing network assets, topology, and alerts with AI-driven automation and assurance. The session will also showcase AI Canvas, Cisco’s first generative AI-powered collaborative workspace, which enables cross-domain troubleshooting, real-time telemetry correlation, and team collaboration in a shared environment. Together, these technologies empower IT teams to accelerate troubleshooting, automate complex workflows, and improve operational clarity and security posture in campus networks. Join us to see how Cisco’s AgenticOps vision is realized with the launch of Cisco Cloud Control with AI Canvas, delivering scalable, secure, and AI-native campus switching management.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Kanu Gupta</b><br><span>Product Manager, Cisco</span></div><div class="speaker"><b>Saurav Prasad</b><br><span>Director, Technical Marketing, Cisco</span></div></div>
+</div><div class="session" id="1782721823334001iSQt">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKENS-2505</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Visibility to Enforcement: Governing the Network with Cisco C9000 Switches</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 15:00–16:30 · ICC Capital Suite 11</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Cisco Smart Switches</span><span class="chip">Enterprise Architecture</span><span class="chip">Switching</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2505">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2505</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>AI is changing the shape of enterprise traffic: this causes more pressure on the campus network to see, secure, and control what is happening in real time. This session explores how Cisco C9000 switches can act as distributed visibility and enforcement points in a post-AI network. We will cover practical uses of NetFlow, telemetry, NBAR2, Zero Trust controls, TrustSec/SGTs and QoS to classify traffic, reduce blind spots, enforce policy, and preserve application experience. Attendees will leave with a blueprint for turning the switching layer into an active control plane for security, assurance, and traffic governance.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Manish Sharma</b><br><span>Technical Marketing Engineering Technical Leader, Cisco</span></div><div class="speaker"><b>Ninad Diwakar</b><br><span>Technical Marketing Engineer Technical Leader, Cisco</span></div></div>
+</div><div class="session" id="1785948285957001kC77">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKENS-2095</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Designing Highly Available Networks using Catalyst 9000 Series Switches</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 16:45–18:15 · George V Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Enterprise Architecture</span><span class="chip">Switching</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2095">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2095</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>This session will cover new and existing high-availability features introduced in IOS-XE on Catalyst 9000 Series switching platforms. We will discuss how you can achieve high availability in your network through various stages in the design lifecycle. During the initial design, we will discuss the benefits of features like StackPower, power resiliency modes, StackWise-480, and StackWise Virtual. After the design phase, we will discuss features like GIR, extended fast software upgrade (xFSU), patchability, and ISSU that will help maintain resiliency during the operational phase. We will then conclude by covering how you can efficiently leverage all the high-availability features in different network designs and achieve maximum uptime and resiliency.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Minhaj Uddin</b><br><span>Director, Technical Marketing, Cisco</span></div></div>
+</div><div class="session" id="1785948272296001kWOW">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKARC-2092</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Cisco Catalyst 9000 Series, Cisco Silicon One, and IOS XE Architecture and Innovation</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 08:30–10:00 · ICC Capital Suite 14</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Switching</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKARC-2092">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKARC-2092</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>This is a combined session covering Cisco ASICs on Catalyst 9000 Series Switches (BRKARC-2091) and Cisco IOS-XE on Catalyst 9000 Series Switches (BRKARC-2090).</p><p>This level 2 (intermediate) session will focus on the hardware and software components upon which the Cisco Catalyst 9000 Series Switches are built.</p><p>Key topics covered regarding Cisco IOSXE on Catalyst 9000 Series Switches:</p><p>Why do we need ASICs? (CPUs vs. FPGAs vs. ASICs)</p><p>Cisco UADP and programmable ASICs (the heart of Catalyst 9000 Series Switches)</p><p>An introduction to Cisco SiliconOne ASICs (what&#39;s new and different?)</p><p>A glimpse into the future of Catalyst 9000 Series Switches hardware</p><p>Key topics covered regarding Cisco IOS-XE on Catalyst 9000 Series Switches:</p><p>Recap of the basic principles and history of Cisco IOS</p><p>Overview of the software components of Catalyst 9000 IOS-XE</p><p>Key innovations enabled by IOS-XE releases 17.15-18, 26.1.1</p><p>A glimpse into the future of Catalyst 9000 Series Switches software</p><p>This session can be used to help design and position different Catalyst 9000 Series products with a deeper understanding of the underlying hardware and software.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Shawn Wargo</b><br><span>Principal Technical Marketing Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948287054001k8NA">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKENS-2817</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>From Automation to Agentic Operations: Managing Catalyst 9000 Switches with Cisco Cloud Control</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 11:45–12:45 · George V Room 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Cisco Catalyst Center</span><span class="chip">Network Management</span><span class="chip">Switching</span></div></dd>
+<dt>Also in</dt><dd>Cross Architecture, Operating with One Cisco Platform</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2817">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2817</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Are you managing Campus or Branch networks and looking to move beyond routine operations toward intelligent, agent-driven automation? This session is designed for you. Cisco Cloud Control serves as a single front door that unifies Meraki and Cisco Catalyst Center, bringing both platforms together to manage your entire switching network — including the latest Cisco 9000 series switches, manageable across both environments.</p><p>In this session, we&#39;ll explore how Cloud Control simplifies network management across every operational stage — Day-0 (device discovery and Plug and Play provisioning), Day-1 (device configuration, CLI templates, application telemetry, and rule-based compliance), and Day-N (Software Image Management, device refresh, and RMA) — now reimagined through an agentic lens. We&#39;ll demonstrate how converged capabilities across Studio, AI Canvas, Workflows, Integrations (ISE and ThousandEyes), and Actions work together to improve network operational efficiency, simplifies network infrastructure management, and delivers a consistent, intelligent experience across your network.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Ramkumar Chellappa</b><br><span>Technical Lead- Technical Marketing Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785832069234001ZozP">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKENS-2506</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Wake Up Your Switch: From Forgotten Features to Quick Wins</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 13:00–14:30 · ICC Capital Suite 8</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Cisco Smart Switches</span><span class="chip">Programmability</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2506">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2506</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Your campus switches already hold answers to networks&#39; growing challenges: saving energy, staying resilient, securing every port, handling AI-driven traffic, and becoming proactive. This session uncovers IOS XE capabilities, some years old, some recent, built in but rarely switched on.</p><p>This session will cover the following topics:</p><p>Patch fearlessly with Cisco Live Protect and High Availability features</p><p>Cut energy use with the Cisco SmartPower framework and power resiliency</p><p>Standardize every port with interface templates and IBNS 2.0</p><p>Catch alerts before users do with Cisco platform or your own open-source stack</p><p>Walk away with a concrete list of features to switch on your network.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Florian Girard</b><br><span>Solutions Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948308973001kzXb">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKTRS-3090</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Troubleshooting the Cisco Catalyst 9000 Series Switches</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 13:00–14:30 · Victoria Room 4</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Switching</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKTRS-3090">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKTRS-3090</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>This session covers troubleshooting of the Cisco Catalyst 9000 series hardware and the Cisco IOS XE operating system that powers it. It demonstrates various tools and techniques available on this platform to troubleshoot CPU, memory, TCAM resources, packet forwarding, and QoS. Last, but not least, this session will show some of the next generation of troubleshooting methodologies enabled by Cisco IOS XE software and discuss how users can use these methods to troubleshoot their networks quickly and effectively. First-hand knowledge of the Cisco Catalyst 9000 product is expected. This session covers the Catalyst 9200, 9300, 9400, 9500 and 9600 switches, but it does not include Catalyst 9100 series access points or the Catalyst 9800 series wireless LAN controllers.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Michel Peters</b><br><span>Technical Leader Engineering, Cisco</span></div></div>
+</div><div class="session" id="1785948286342001kgwd">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKENS-2609</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Campus Switching Innovations for Future Proofed Workspaces</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 15:00–16:30 · Victoria Room 1</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Enterprise Architecture</span><span class="chip">Switching</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2609">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2609</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Modern workspaces demand secure, scalable, and high-performing networks to support hybrid work, IoT, next-gen technologies, and sustainability goals. This session introduces Cisco&#39;s new switches alongside key innovations, such as pervasive security, AI-driven insights, software-defined access, and cloud management. Discover how these solutions simplify management, enhance scalability, boost energy efficiency, and enable smart, resilient, and sustainable environments ready to meet tomorrow&#39;s challenges.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Minhaj Uddin</b><br><span>Director, Technical Marketing, Cisco</span></div></div>
+</div><div class="session" id="1785872540272001GgNS">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKENS-2507</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>All or Nothing: Atomic Operations with IOS XE to Modernize Enterprise Campus Configuration Workflows</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 16:45–18:15 · Victoria Room 6</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Network Management</span><span class="chip">Programmability</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2507">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENS-2507</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Traditional configuration workflows built on incremental changes and conf t can lead to drift, partial deployments, and difficult recovery. This session introduces atomic configuration management options on Cisco Catalyst platforms and shows how atomic operations enable safer, more predictable change execution. We’ll demonstrate Ansible playbooks for full-configuration CLI and XML payload workflows, diff visibility between candidate and running datastores, and config comments for change tracking. Most importantly, we’ll preview a confirmed-commit style operational model familiar from other platforms that is coming to IOS XE. Attendees will leave with a practical understanding of how atomic workflows improve validation, rollback, and operational confidence across Catalyst environments.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Ashil Parekh</b><br><span>Product Manager, Cisco</span></div><div class="speaker"><b>Jeremy Cohoe</b><br><span>Technical Marketing, Cisco</span></div></div>
+</div><div class="session" id="1785948309036001kn86">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKTRS-3091</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Troubleshooting Next-Generation C9000 Switches Powered by Silicon One</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Fri 12 Feb, 09:00–10:30 · ICC Capital Suite 11</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Switching</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKTRS-3091">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKTRS-3091</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>The C9000 series continues to evolve, keeping pace with the rapidly changing landscape of networking driven by AI, automation, and digital transformation. These switches remain the cornerstone of modern campus networks, delivering the performance, flexibility, and scale required by today&#39;s demanding environments. The latest additions to the family - the C9350, C9500X, C9600X, and C9610 - are powered by Cisco’s groundbreaking Silicon One ASIC. Compared to models based on the UADP architecture, these platforms mark a significant leap forward in capability, performance, and visibility.</p><p>In this session, we’ll explore how Silicon One is redefining troubleshooting. Whether you&#39;re working in the field, supporting customers, or handling escalations in TAC, you&#39;ll gain actionable strategies to:</p><p>Leverage new CLI commands and hardware-assisted tools built into the ASIC</p><p>Perform fast, reliable network verification, even in large-scale or distributed topologies</p><p>Utilize enhanced serviceability features such as persistent logging, advanced error correlation, and deeper hardware diagnostics</p><p>If you&#39;re supporting or deploying the newest Catalyst platforms, this session will boost your confidence in troubleshooting and help you unlock the full potential of Silicon One powered switching.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Jaroslaw Gawron</b><br><span>Principal Engineer, Cisco</span></div><div class="speaker"><b>Nathan Pan</b><br><span>Technical Leader, Cisco</span></div></div>
+</div>
+
+<div class="foot">Generated 30 Nov 2026 18:06 from the public Cisco Live session catalog. Sessions, times and rooms may change; check the catalog link before the event. Reservation is done on ciscolive.com.</div>
+</main>
+</body></html>

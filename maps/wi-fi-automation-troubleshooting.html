@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi Automation &amp; Troubleshooting – Cisco Live EMEA 2027</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --night: #07182D; --blue: #0A60FF; --cyan: #02C8FF; --pink: #FF007F; --orange: #FF9000;
+        --ink: #1B2A3D; --muted: #5B6B80; --line: #DCE3EE; --soft: #F3F6FB; --blue-soft: #EAF1FF;
+        --grad: linear-gradient(to right, #0A60FF, #02C8FF, #02C8FF, #FF007F, #FF9000); }
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt;
+       line-height: 1.45; color: var(--ink); margin: 0; background: #fff; }
+a { color: var(--blue); text-decoration: none; }
+
+/* Header */
+.hero { border: 1px solid var(--line); border-radius: 15px; padding: 16pt 18pt 14pt; position: relative;
+        overflow: hidden; margin-bottom: 14pt; background: #fff; }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5pt; background: var(--grad); }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
+           margin: 4pt 0 0; }
+h1 { font-size: 26pt; line-height: 1.1; font-weight: 800; color: var(--night); margin: 4pt 0 6pt;
+     letter-spacing: -.01em; }
+.crumb { font-size: 9.5pt; color: var(--muted); margin: 0 0 10pt; }
+.crumb b { color: var(--night); font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 5pt; }
+.pill { display: inline-block; border-radius: 32px; padding: 2.5pt 9pt; font-size: 8pt; font-weight: 600;
+        background: var(--blue-soft); color: var(--night); white-space: nowrap; }
+.pill.strong { background: var(--night); color: #fff; }
+
+/* Section titles */
+h2.section { font-size: 13pt; font-weight: 800; color: var(--night); margin: 16pt 0 8pt; display: flex;
+             align-items: center; gap: 8pt; }
+h2.section::after { content: ""; flex: 1; height: 2pt; border-radius: 2pt; background: var(--grad); opacity: .85; }
+
+/* Static mini-calendar: common time scale, one column per event day. */
+.calendar-section { break-inside: avoid; }
+.minical { display: grid; grid-template-columns: 30pt repeat(5, minmax(0, 1fr));
+           border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cal-axis, .cal-day { min-width: 0; }
+.cal-day { border-left: 1px solid var(--line); }
+.cal-heading { height: 28pt; display: flex; align-items: center; justify-content: center;
+               background: var(--soft); color: var(--night); font-size: 8pt; font-weight: 700; }
+.cal-track { height: 360pt; position: relative; background: #fff; }
+.cal-hour { position: absolute; left: 0; right: 0; border-top: 1px solid #E8EDF5; }
+.cal-axis .cal-hour { border: 0; text-align: right; padding-right: 4pt;
+                      color: var(--muted); font-size: 6.5pt; transform: translateY(-50%); }
+.cal-block { position: absolute; display: block; padding: 4pt 3pt; border-radius: 6px;
+             border: 1px solid #ADC5EF; border-left: 2pt solid var(--blue);
+             background: var(--blue-soft); color: var(--night); overflow: hidden; }
+.cal-block strong { display: block; font-size: 6.5pt; font-weight: 800; white-space: nowrap;
+                    color: var(--night); letter-spacing: -.02em; }
+.cal-block time { display: block; font-size: 6pt; line-height: 1.4; color: #34465E; }
+.cal-block.narrow { padding-left: 2pt; padding-right: 2pt; }
+.cal-block.narrow strong { font-size: 5pt; letter-spacing: -.03em; }
+.cal-block.narrow time { font-size: 5.5pt; }
+.cal-empty { padding: 12pt 4pt; text-align: center; font-size: 7pt; color: var(--muted); }
+.cal-note { font-size: 7.5pt; color: var(--muted); margin: 6pt 0 10pt; }
+.walkin { font-size: 8pt; color: var(--night); }
+.sessions-heading { break-before: page; }
+
+/* Levels */
+.lvl { display: inline-block; border-radius: 32px; padding: 1pt 7pt; font-size: 7.4pt; font-weight: 700;
+       border: 1px solid currentColor; white-space: nowrap; }
+.lvl-1 { color: #0B8FB8; } .lvl-2 { color: var(--blue); } .lvl-3 { color: #D6006B; } .lvl-0 { color: var(--muted); }
+
+/* Session cards */
+.session { border: 1px solid var(--line); border-radius: 12px; padding: 11pt 13pt 10pt; margin: 0 0 9pt;
+           position: relative; overflow: hidden; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.session::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5pt;
+                   background: linear-gradient(to bottom, #0A60FF, #02C8FF); }
+.shead { break-inside: avoid; break-after: avoid; }
+.tagline { display: flex; align-items: center; gap: 5pt; margin-bottom: 4pt; }
+.session-code { display: inline-block; border-radius: 32px; padding: 1.5pt 8pt; font-size: 7.8pt; font-weight: 700;
+        background: var(--blue); color: #fff; letter-spacing: .03em; }
+.type { font-size: 7.8pt; font-weight: 600; color: var(--muted); }
+h3 { font-size: 12pt; line-height: 1.25; font-weight: 700; color: var(--night); margin: 0 0 7pt; }
+.facts { display: grid; grid-template-columns: 52pt 1fr; gap: 2pt 8pt; font-size: 8.3pt; margin: 0 0 7pt;
+         background: var(--soft); border-radius: 10px; padding: 6pt 9pt; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.facts dd.when { font-weight: 600; color: var(--night); }
+.chips { display: flex; flex-wrap: wrap; gap: 3pt; }
+.chip { border-radius: 32px; padding: 0.5pt 6.5pt; font-size: 7.5pt; background: #fff; border: 1px solid var(--line); }
+.abstract p { margin: 0 0 5pt; text-align: justify; }
+.session-description { margin: 8pt 0; }
+.session-description summary { cursor: pointer; color: var(--night); font-weight: 600;
+                               padding: 5pt 0; }
+.session-description summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.session-description[open] summary { margin-bottom: 5pt; }
+.label { font-size: 7.6pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .1em;
+         margin: 7pt 0 3pt; }
+.speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 12pt; }
+.speaker { break-inside: avoid; font-size: 8.5pt; }
+.speaker b { font-weight: 700; color: var(--night); }
+.speaker span { color: var(--muted); }
+
+.foot { margin-top: 14pt; font-size: 7.8pt; color: var(--muted); padding-top: 7pt; position: relative; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2pt; border-radius: 2pt;
+                background: var(--grad); }
+@media screen {
+  body { font-size: 15px; }
+  .document { max-width: 1060px; margin: 0 auto; padding: 0 24px 40px; }
+  .hero { margin-top: 16px; }
+  .calendar-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .minical { min-width: 820px; }
+  .cal-block strong { font-size: 10px; }
+  .cal-block time { font-size: 9px; }
+  .cal-block.narrow strong { font-size: 9px; }
+  .cal-block.narrow time { font-size: 8px; }
+  .session { padding: 22px; margin-bottom: 20px; }
+  .session h3 { font-size: 22px; }
+  .facts { font-size: 14px; grid-template-columns: 75px minmax(0, 1fr); }
+  .facts dd { overflow-wrap: anywhere; }
+  .abstract p { text-align: left; }
+  .speaker { font-size: 14px; }
+  .tagline { flex-wrap: wrap; }
+  .session-code { color: #fff; }
+  .sessions-heading { margin-top: 32px; }
+}
+@media screen and (max-width: 600px) {
+  .document { padding-inline: 16px; }
+  .speakers { grid-template-columns: 1fr; }
+  .session { padding: 18px 14px; }
+}
+@media print {
+  .map-toolbar { display: none; }
+  .calendar-scroll { overflow: visible; }
+}
+</style></head><body>
+<nav class="map-toolbar container" aria-label="Learning map navigation">
+<a href="../index.html">← All learning maps</a>
+<a class="download-button" href="../pdf/wi-fi-automation-troubleshooting.pdf" download>Download PDF ↓</a>
+</nav>
+<main class="document">
+<div class="hero">
+<p class="eyebrow">Cisco Live EMEA 2027 · Learning Map</p>
+<h1>Wi-Fi Automation &amp; Troubleshooting</h1>
+<p class="crumb">Networking › <b>Wi-Fi Automation &amp; Troubleshooting</b></p>
+<div class="pills"><span class="pill strong">6 sessions</span><span class="pill">London, 8–12 February 2027</span>
+<span class="pill">Local London time (Europe/London)</span><span class="pill">Catalog data: 30 Nov 2026</span></div>
+</div>
+
+<section class="calendar-section">
+<h2 class="section">Week at a glance</h2>
+<div class="calendar-scroll"><div class="minical">
+<div class="cal-axis"><div class="cal-heading">GMT</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt">08:00</div><div class="cal-hour" style="top: 32.73pt">09:00</div><div class="cal-hour" style="top: 65.45pt">10:00</div><div class="cal-hour" style="top: 98.18pt">11:00</div><div class="cal-hour" style="top: 130.91pt">12:00</div><div class="cal-hour" style="top: 163.64pt">13:00</div><div class="cal-hour" style="top: 196.36pt">14:00</div><div class="cal-hour" style="top: 229.09pt">15:00</div><div class="cal-hour" style="top: 261.82pt">16:00</div><div class="cal-hour" style="top: 294.55pt">17:00</div><div class="cal-hour" style="top: 327.27pt">18:00</div>
+</div></div>
+<div class="cal-day"><div class="cal-heading">Mon 08</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+
+<div class="cal-empty">No sessions</div>
+</div></div><div class="cal-day"><div class="cal-heading">Tue 09</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+
+<div class="cal-empty">No sessions</div>
+</div></div><div class="cal-day"><div class="cal-heading">Wed 10</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+
+<div class="cal-empty">No sessions</div>
+</div></div><div class="cal-day"><div class="cal-heading">Thu 11</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948291811001kGKS" title="BRKEWN-3007 — Wireless Experience Matters: Unlocking the Value of AgenticOps for Enterprise Wireless Networks" style="top: 16.36pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKEWN-3007</strong><time>08:30–10:00</time></a><a class="cal-block" href="#1785948291588001k6iE" title="BRKEWN-2667 — Cisco Wireless Supercharged by Catalyst Center and AgenticOps" style="top: 163.64pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKEWN-2667</strong><time>13:00–14:30</time></a><a class="cal-block" href="#1785948292093001k747" title="BRKEWN-3628 — Troubleshoot Cisco Catalyst 9800 Wireless Controllers" style="top: 229.09pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKEWN-3628</strong><time>15:00–16:30</time></a><a class="cal-block narrow" href="#1785948325559001kPYM" title="IBOEWN-2182 — What Do You Wish Your Wireless Tools Could Do?" style="top: 286.36pt; height: 49.09pt; left: 1.0%; width: 48.0%">
+<strong>IBOEWN-2182</strong><time>16:45–18:15</time></a><a class="cal-block narrow" href="#1785948291534001kRgQ" title="BRKEWN-2399 — Cloud Managed (Meraki) Wireless from a Troubleshooter Perspective" style="top: 294.55pt; height: 32.73pt; left: 51.0%; width: 48.0%">
+<strong>BRKEWN-2399</strong><time>17:00–18:00</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Fri 12</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948291756001k5tB" title="BRKEWN-3006 — Keep Your Cisco Catalyst Wireless Network Healthy - Wireless Config Analyzer Express and Other Advanced Tools" style="top: 98.18pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKEWN-3006</strong><time>11:00–12:30</time></a>
+
+</div></div>
+</div></div>
+<p class="cal-note">Local London time. Simultaneous sessions appear side by side. Click a code to open its detailed description. This is a learning map, not a reserved agenda.</p>
+
+</section>
+
+<h2 class="section sessions-heading">Sessions</h2>
+<div class="session" id="1785948291811001kGKS">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKEWN-3007</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Wireless Experience Matters: Unlocking the Value of AgenticOps for Enterprise Wireless Networks</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 08:30–10:00 · ICC Capital Suite 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Cisco Catalyst Center</span><span class="chip">Meraki</span><span class="chip">Agentic Ops</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-3007">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-3007</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>What if your wireless network looks healthy, yet users experience poor connectivity and application performance?</p><p>Explore how Cisco combines Experience Metrics, AI-driven decision intelligence, and AgenticOps to transform enterprise wireless assurance. Take a deep technical dive into the Wireless Decision Layer, examining how telemetry, AI/ML inference, timing, trust, and control enable intelligent RF optimization, root cause analysis, AI-assisted troubleshooting, and adaptive automation.</p><p>Through real-world use cases, discover how Experience Metrics guide decisions, validate outcomes, and advance closed-loop assurance across Cloud and On-Premise Managed Wireless delivering measurable, predictable wireless experiences.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Vishal Desai</b><br><span>Distinguished Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948291588001k6iE">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKEWN-2667</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Cisco Wireless Supercharged by Catalyst Center and AgenticOps</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 13:00–14:30 · George V Room 4</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Cisco Catalyst Center</span><span class="chip">Wireless and Mobility</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-2667">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-2667</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>If Cisco Catalyst Center is the platform of choice for your wireless operation, and you aim to use it to its full potential, then this is a session for you.</p><p>We will cover AgenticOps and Assurance capabilities offered by Cisco Catalyst Center up to release 3.3.x, in combination with IOS-XE 17.18/26.1 on Cisco Catalyst 9800 Controllers. This allows you to put everything you learn in this session into practice immediately.</p><p>We will share all the learnings and best practices collected throughout the years so that you have a shortcut to supercharge your Cisco Wireless with Catalyst Center and be successful.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Stefan Honeder</b><br><span>Systems Engineer, Cisco</span></div><div class="speaker"><b>Ignacio Fite Lopez</b><br><span>Technical Marketing Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948292093001k747">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKEWN-3628</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Troubleshoot Cisco Catalyst 9800 Wireless Controllers</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 15:00–16:30 · Victoria Room 4</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Wireless and Mobility</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-3628">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-3628</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>This session covers troubleshooting tips and tricks when working with Cisco Wireless. From Cisco Catalyst Center (formerly Cisco DNA Center) Assurance, to the Cisco Catalyst 9800, and the Catalyst access points themselves, learn where to look and what to look for, for most common issues.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Nicolas Darchis</b><br><span>Principal Engineer, CX, Cisco</span></div></div>
+</div><div class="session" id="1785948325559001kPYM">
+<div class="shead">
+<div class="tagline"><span class="session-code">IBOEWN-2182</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Interactive Breakout · 90 min</span></div>
+<h3>What Do You Wish Your Wireless Tools Could Do?</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 16:45–18:15 · IBO - Greenwich Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Cisco Catalyst Center</span><span class="chip">Cisco Services (CX)</span><span class="chip">Wireless and Mobility</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOEWN-2182">https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOEWN-2182</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Want to hear it straight from the horse’s mouth? Now’s your chance to talk directly with the developers behind Cisco’s most widely used wireless troubleshooting tools. Join the developers behind tools like Wireless Config Analyzer, Wireless Debug Analyzer, Wireless Config Converter, Cisco Support Assistant Extension, RADKit, Catalyst Center wireless troubleshooting workflows, and more, for an open, discussion-led session designed to hear from you, the wireless network pros in the trenches. This isn’t another passive presentation. It’s an interactive workshop, where every 10 minutes we’ll rotate through a key tool or platform: What is it? (Quick primer) Do you use it? What’s helpful? What’s missing? What do you want to see next? We’ll cover on-box, on-prem, and cloud-based tools - from WLCs and Catalyst Center to Meraki - while gathering real-world feedback that could shape future innovations. Whether you troubleshoot thousands of APs or manage a single branch office, your voice matters here. This is your seat at the table with Cisco’s wireless tool developers. Come ready to share, debate, and influence.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Shankar Ramanathan</b><br><span>Principal Engineer, Cisco</span></div><div class="speaker"><b>Javier Contreras</b><br><span>Distinguished Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948291534001kRgQ">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKEWN-2399</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Cloud Managed (Meraki) Wireless from a Troubleshooter Perspective</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 17:00–18:00 · George V Room 4</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Meraki</span><span class="chip">Network Management</span><span class="chip">Wireless and Mobility</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-2399">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-2399</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>The session will help you to unleash the power of Meraki Wireless.</p><p>Get an exclusive look into how Meraki&#39;s cutting-edge technology, powered by the robust Meraki Cloud, assists to pre-emptively identify client issues and root causes, before end-users realize them.</p><p>This informative session promises not just theoretical knowledge, but practical insights and tips that can be immediately applied to your daily work. Come, explore the future of wireless networking, and equip yourself with the skills needed to create efficient, seamless, and reliable wireless environments. Your journey to mastering the Meraki Wireless begins here.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Jakub Talalaj</b><br><span>Cisco Wireless Escalations, Cisco</span></div></div>
+</div><div class="session" id="1785948291756001k5tB">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKEWN-3006</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Keep Your Cisco Catalyst Wireless Network Healthy - Wireless Config Analyzer Express and Other Advanced Tools</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Fri 12 Feb, 11:00–12:30 · George V Room 4</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Wireless and Mobility</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-3006">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKEWN-3006</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Hear it explained directly from the horse&#39;s mouth. Wireless config analyzer express (WCAE) is the evolution of the well-known WLCCA tool, now adapted to work on the cloud, supporting 9800/AireOS and offering multi-platform access. The tool will perform close to 500 total configuration checks, all coming from the collective experience and learning of worldwide Cisco Wireless Technical Assistance Center (TAC) and escalation teams, with a large list of RF analysis features developed for internal use, now in your hands.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Javier Contreras</b><br><span>Distinguished Engineer, Cisco</span></div></div>
+</div>
+
+<div class="foot">Generated 30 Nov 2026 18:06 from the public Cisco Live session catalog. Sessions, times and rooms may change; check the catalog link before the event. Reservation is done on ciscolive.com.</div>
+</main>
+</body></html>

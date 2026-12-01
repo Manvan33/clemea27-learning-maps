@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastructure as Code – Cisco Live EMEA 2027</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --night: #07182D; --blue: #0A60FF; --cyan: #02C8FF; --pink: #FF007F; --orange: #FF9000;
+        --ink: #1B2A3D; --muted: #5B6B80; --line: #DCE3EE; --soft: #F3F6FB; --blue-soft: #EAF1FF;
+        --grad: linear-gradient(to right, #0A60FF, #02C8FF, #02C8FF, #FF007F, #FF9000); }
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt;
+       line-height: 1.45; color: var(--ink); margin: 0; background: #fff; }
+a { color: var(--blue); text-decoration: none; }
+
+/* Header */
+.hero { border: 1px solid var(--line); border-radius: 15px; padding: 16pt 18pt 14pt; position: relative;
+        overflow: hidden; margin-bottom: 14pt; background: #fff; }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5pt; background: var(--grad); }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
+           margin: 4pt 0 0; }
+h1 { font-size: 26pt; line-height: 1.1; font-weight: 800; color: var(--night); margin: 4pt 0 6pt;
+     letter-spacing: -.01em; }
+.crumb { font-size: 9.5pt; color: var(--muted); margin: 0 0 10pt; }
+.crumb b { color: var(--night); font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 5pt; }
+.pill { display: inline-block; border-radius: 32px; padding: 2.5pt 9pt; font-size: 8pt; font-weight: 600;
+        background: var(--blue-soft); color: var(--night); white-space: nowrap; }
+.pill.strong { background: var(--night); color: #fff; }
+
+/* Section titles */
+h2.section { font-size: 13pt; font-weight: 800; color: var(--night); margin: 16pt 0 8pt; display: flex;
+             align-items: center; gap: 8pt; }
+h2.section::after { content: ""; flex: 1; height: 2pt; border-radius: 2pt; background: var(--grad); opacity: .85; }
+
+/* Static mini-calendar: common time scale, one column per event day. */
+.calendar-section { break-inside: avoid; }
+.minical { display: grid; grid-template-columns: 30pt repeat(5, minmax(0, 1fr));
+           border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cal-axis, .cal-day { min-width: 0; }
+.cal-day { border-left: 1px solid var(--line); }
+.cal-heading { height: 28pt; display: flex; align-items: center; justify-content: center;
+               background: var(--soft); color: var(--night); font-size: 8pt; font-weight: 700; }
+.cal-track { height: 360pt; position: relative; background: #fff; }
+.cal-hour { position: absolute; left: 0; right: 0; border-top: 1px solid #E8EDF5; }
+.cal-axis .cal-hour { border: 0; text-align: right; padding-right: 4pt;
+                      color: var(--muted); font-size: 6.5pt; transform: translateY(-50%); }
+.cal-block { position: absolute; display: block; padding: 4pt 3pt; border-radius: 6px;
+             border: 1px solid #ADC5EF; border-left: 2pt solid var(--blue);
+             background: var(--blue-soft); color: var(--night); overflow: hidden; }
+.cal-block strong { display: block; font-size: 6.5pt; font-weight: 800; white-space: nowrap;
+                    color: var(--night); letter-spacing: -.02em; }
+.cal-block time { display: block; font-size: 6pt; line-height: 1.4; color: #34465E; }
+.cal-block.narrow { padding-left: 2pt; padding-right: 2pt; }
+.cal-block.narrow strong { font-size: 5pt; letter-spacing: -.03em; }
+.cal-block.narrow time { font-size: 5.5pt; }
+.cal-empty { padding: 12pt 4pt; text-align: center; font-size: 7pt; color: var(--muted); }
+.cal-note { font-size: 7.5pt; color: var(--muted); margin: 6pt 0 10pt; }
+.walkin { font-size: 8pt; color: var(--night); }
+.sessions-heading { break-before: page; }
+
+/* Levels */
+.lvl { display: inline-block; border-radius: 32px; padding: 1pt 7pt; font-size: 7.4pt; font-weight: 700;
+       border: 1px solid currentColor; white-space: nowrap; }
+.lvl-1 { color: #0B8FB8; } .lvl-2 { color: var(--blue); } .lvl-3 { color: #D6006B; } .lvl-0 { color: var(--muted); }
+
+/* Session cards */
+.session { border: 1px solid var(--line); border-radius: 12px; padding: 11pt 13pt 10pt; margin: 0 0 9pt;
+           position: relative; overflow: hidden; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.session::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5pt;
+                   background: linear-gradient(to bottom, #0A60FF, #02C8FF); }
+.shead { break-inside: avoid; break-after: avoid; }
+.tagline { display: flex; align-items: center; gap: 5pt; margin-bottom: 4pt; }
+.session-code { display: inline-block; border-radius: 32px; padding: 1.5pt 8pt; font-size: 7.8pt; font-weight: 700;
+        background: var(--blue); color: #fff; letter-spacing: .03em; }
+.type { font-size: 7.8pt; font-weight: 600; color: var(--muted); }
+h3 { font-size: 12pt; line-height: 1.25; font-weight: 700; color: var(--night); margin: 0 0 7pt; }
+.facts { display: grid; grid-template-columns: 52pt 1fr; gap: 2pt 8pt; font-size: 8.3pt; margin: 0 0 7pt;
+         background: var(--soft); border-radius: 10px; padding: 6pt 9pt; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.facts dd.when { font-weight: 600; color: var(--night); }
+.chips { display: flex; flex-wrap: wrap; gap: 3pt; }
+.chip { border-radius: 32px; padding: 0.5pt 6.5pt; font-size: 7.5pt; background: #fff; border: 1px solid var(--line); }
+.abstract p { margin: 0 0 5pt; text-align: justify; }
+.session-description { margin: 8pt 0; }
+.session-description summary { cursor: pointer; color: var(--night); font-weight: 600;
+                               padding: 5pt 0; }
+.session-description summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.session-description[open] summary { margin-bottom: 5pt; }
+.label { font-size: 7.6pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .1em;
+         margin: 7pt 0 3pt; }
+.speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 12pt; }
+.speaker { break-inside: avoid; font-size: 8.5pt; }
+.speaker b { font-weight: 700; color: var(--night); }
+.speaker span { color: var(--muted); }
+
+.foot { margin-top: 14pt; font-size: 7.8pt; color: var(--muted); padding-top: 7pt; position: relative; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2pt; border-radius: 2pt;
+                background: var(--grad); }
+@media screen {
+  body { font-size: 15px; }
+  .document { max-width: 1060px; margin: 0 auto; padding: 0 24px 40px; }
+  .hero { margin-top: 16px; }
+  .calendar-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .minical { min-width: 820px; }
+  .cal-block strong { font-size: 10px; }
+  .cal-block time { font-size: 9px; }
+  .cal-block.narrow strong { font-size: 9px; }
+  .cal-block.narrow time { font-size: 8px; }
+  .session { padding: 22px; margin-bottom: 20px; }
+  .session h3 { font-size: 22px; }
+  .facts { font-size: 14px; grid-template-columns: 75px minmax(0, 1fr); }
+  .facts dd { overflow-wrap: anywhere; }
+  .abstract p { text-align: left; }
+  .speaker { font-size: 14px; }
+  .tagline { flex-wrap: wrap; }
+  .session-code { color: #fff; }
+  .sessions-heading { margin-top: 32px; }
+}
+@media screen and (max-width: 600px) {
+  .document { padding-inline: 16px; }
+  .speakers { grid-template-columns: 1fr; }
+  .session { padding: 18px 14px; }
+}
+@media print {
+  .map-toolbar { display: none; }
+  .calendar-scroll { overflow: visible; }
+}
+</style></head><body>
+<nav class="map-toolbar container" aria-label="Learning map navigation">
+<a href="../index.html">← All learning maps</a>
+<a class="download-button" href="../pdf/infrastructure-as-code.pdf" download>Download PDF ↓</a>
+</nav>
+<main class="document">
+<div class="hero">
+<p class="eyebrow">Cisco Live EMEA 2027 · Learning Map</p>
+<h1>Infrastructure as Code</h1>
+<p class="crumb">Networking › <b>Infrastructure as Code</b></p>
+<div class="pills"><span class="pill strong">12 sessions</span><span class="pill">London, 8–12 February 2027</span>
+<span class="pill">Local London time (Europe/London)</span><span class="pill">Catalog data: 30 Nov 2026</span></div>
+</div>
+
+<section class="calendar-section">
+<h2 class="section">Week at a glance</h2>
+<div class="calendar-scroll"><div class="minical">
+<div class="cal-axis"><div class="cal-heading">GMT</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt">08:00</div><div class="cal-hour" style="top: 32.73pt">09:00</div><div class="cal-hour" style="top: 65.45pt">10:00</div><div class="cal-hour" style="top: 98.18pt">11:00</div><div class="cal-hour" style="top: 130.91pt">12:00</div><div class="cal-hour" style="top: 163.64pt">13:00</div><div class="cal-hour" style="top: 196.36pt">14:00</div><div class="cal-hour" style="top: 229.09pt">15:00</div><div class="cal-hour" style="top: 261.82pt">16:00</div><div class="cal-hour" style="top: 294.55pt">17:00</div><div class="cal-hour" style="top: 327.27pt">18:00</div>
+</div></div>
+<div class="cal-day"><div class="cal-heading">Mon 08</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1784233533432001ygtX" title="TECOPS-2112 — Automation Across IT Technologies through Infrastructure and Services as Code getting NetOps and DevOps Together" style="top: 16.36pt; height: 147.27pt; left: 1.0%; width: 98.0%">
+<strong>TECOPS-2112</strong><time>08:30–13:00</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Tue 09</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948282486001k17u" title="BRKDCN-2673 — Network as Code - Kick-Start Your Automation with ACI" style="top: 122.73pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKDCN-2673</strong><time>11:45–12:45</time></a><a class="cal-block narrow" href="#1785948341337001kL39" title="LTRATO-2223 — FastForward SD-WAN Deployment and Management with SD-WAN as Code" style="top: 196.36pt; height: 130.91pt; left: 1.0%; width: 48.0%">
+<strong>LTRATO-2223</strong><time>14:00–18:00</time></a><a class="cal-block narrow" href="#1785948288410001kyZX" title="BRKENT-2115 — Automate Your Catalyst SD-WAN with Network as Code" style="top: 278.18pt; height: 49.09pt; left: 51.0%; width: 48.0%">
+<strong>BRKENT-2115</strong><time>16:30–18:00</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Wed 10</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948341214001kXj3" title="LTRATO-2014 — Automating Cloud-Managed Networking for SD-WAN, Switching, and Wireless with Network as Code" style="top: 16.36pt; height: 130.91pt; left: 1.0%; width: 98.0%">
+<strong>LTRATO-2014</strong><time>08:30–12:30</time></a><a class="cal-block narrow" href="#1785948281408001k5dJ" title="BRKDCN-2616 — Network as Code for VXLAN/EVPN Networks with Nexus Dashboard" style="top: 286.36pt; height: 49.09pt; left: 1.0%; width: 48.0%">
+<strong>BRKDCN-2616</strong><time>16:45–18:15</time></a><a class="cal-block narrow" href="#1785948310436001kC4H" title="BRKXAR-3022 — Automating ACI, SD-WAN, and Campus (SDA and IOS-XE) with Service-as-Code: Simplifying Cross-Domain Integration and Policy Consistency" style="top: 286.36pt; height: 49.09pt; left: 51.0%; width: 48.0%">
+<strong>BRKXAR-3022</strong><time>16:45–18:15</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Thu 11</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785948344066001ksgk" title="LTRDCN-2604 — ACI Infrastructure as Code with Terraform" style="top: 16.36pt; height: 130.91pt; left: 1.0%; width: 98.0%">
+<strong>LTRDCN-2604</strong><time>08:30–12:30</time></a><a class="cal-block narrow" href="#1785948345797001kwqo" title="LTRENS-3751 — SD-Access as Code with Cisco Catalyst Center and ISE Automation" style="top: 196.36pt; height: 130.91pt; left: 1.0%; width: 48.0%">
+<strong>LTRENS-3751</strong><time>14:00–18:00</time></a><a class="cal-block narrow" href="#1785948348246001kQGx" title="LTROPS-2711 — End-to-End Network Validation with Cisco&#39;s Network as Code (NaC)" style="top: 196.36pt; height: 130.91pt; left: 51.0%; width: 48.0%">
+<strong>LTROPS-2711</strong><time>14:00–18:00</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Fri 12</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 32.73pt"></div><div class="cal-hour" style="top: 65.45pt"></div><div class="cal-hour" style="top: 98.18pt"></div><div class="cal-hour" style="top: 130.91pt"></div><div class="cal-hour" style="top: 163.64pt"></div><div class="cal-hour" style="top: 196.36pt"></div><div class="cal-hour" style="top: 229.09pt"></div><div class="cal-hour" style="top: 261.82pt"></div><div class="cal-hour" style="top: 294.55pt"></div><div class="cal-hour" style="top: 327.27pt"></div>
+<a class="cal-block" href="#1785818886309001fLAn" title="BRKOPS-2280 — Branch as Code: Automating Unified Branch Deployment with Terraform and Cisco Validated Designs" style="top: 32.73pt; height: 32.73pt; left: 1.0%; width: 98.0%">
+<strong>BRKOPS-2280</strong><time>09:00–10:00</time></a><a class="cal-block" href="#1785748803494001MLXJ" title="BRKOPS-2942 — Scaling Network as Code: Architecting for Large-Scale Automation" style="top: 98.18pt; height: 49.09pt; left: 1.0%; width: 98.0%">
+<strong>BRKOPS-2942</strong><time>11:00–12:30</time></a>
+
+</div></div>
+</div></div>
+<p class="cal-note">Local London time. Simultaneous sessions appear side by side. Click a code to open its detailed description. This is a learning map, not a reserved agenda.</p>
+
+</section>
+
+<h2 class="section sessions-heading">Sessions</h2>
+<div class="session" id="1784233533432001ygtX">
+<div class="shead">
+<div class="tagline"><span class="session-code">TECOPS-2112</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Technical Seminar · 270 min</span></div>
+<h3>Automation Across IT Technologies through Infrastructure and Services as Code getting NetOps and DevOps Together</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Mon 08 Feb, 08:30–13:00 · ICC Capital Suite 14</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Operations</span><span class="chip">Automation</span><span class="chip">Programmability</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECOPS-2112">https://www.ciscolive.com/emea/learn/session-catalog.html?search=TECOPS-2112</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>This very practical session ventures into the transformative paradigm of Infrastructure and Services as Code (SAC). The session will explore how automation with a high level of simplification for ACI (Data Center), SDA (Campus with Cisco Catalyst Center with ISE) and SD-WAN supersedes traditional manual operations. Attendees will gain a deep understanding of how we leverage DevOps methodologies in automation for network operators. We enhance productivity, minimize errors, and fast-track deployment timelines. The session will demonstrate real customer examples and includes lots of practical demos. Changes will be validated and tested before and after to ensure reliable operations including CICD principals and Integration into systems to gather external data (e.g. IP Addresses). Demos will focus on day 0 and day 2 use cases for IPv4 and IPv6 like macro segmenting with VPN‘s (VRF, VN), and policy using micro segmentation, will demonstrate end to end automated connectivity.</p><p>The session will target partners and customers who can consume Services as Code either through CX services or in a do-it-yourself model. What’s in for me? Today many operations running individual scripts to address problem areas in single domains. The value of Services as Code is to address automation for multiple domains using a standardized data model architecture independent of the IT domain. This architecture is agnostic to controller or device API changes. This will enable you to focus on your use cases and business outcomes instead of recurrent script changes. The solution is addressing many of the top customer concerns which will be outlined during the session.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Markus Harbeck</b><br><span>Principal Architect, Cisco</span></div><div class="speaker"><b>Joerg Reinecke</b><br><span>Customer Delivery Architect, Cisco</span></div><div class="speaker"><b>Felix Hörsting</b><br><span>Security Consulting Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948282486001k17u">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKDCN-2673</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Network as Code - Kick-Start Your Automation with ACI</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 11:45–12:45 · Victoria Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Automation</span><span class="chip">Data Center</span><span class="chip">Programmability</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKDCN-2673">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKDCN-2673</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Infrastructure-as-Code (IaC) is becoming the prevailing approach to building, managing, and operating infrastructure. In this session, you will learn how to leverage Nexus-as-Code with its easy-to-use, opinionated data model to instantiate Cisco Application Centric Infrastructure (ACI) fabrics in minutes. ACI resources can be defined in human-readable configurations that can be versioned, reused, and shared. Adding CI/CD helps standardize and enforce a change process. All of this provides a solid baseline to develop further automation.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Daniel Schmidt</b><br><span>Principal Architect, Cisco</span></div></div>
+</div><div class="session" id="1785948341337001kL39">
+<div class="shead">
+<div class="tagline"><span class="session-code">LTRATO-2223</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Instructor-led Lab · 240 min</span></div>
+<h3>FastForward SD-WAN Deployment and Management with SD-WAN as Code</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 14:00–18:00 · LAB 1 Albert Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SD-WAN</span><span class="chip">DevOps</span><span class="chip">Operations</span><span class="chip">Automation</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTRATO-2223">https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTRATO-2223</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>The current market demands network products that align with DevOps principles to support customers in their digital transformation journey. &#34;SD-WAN as Code&#34; integrates DevOps methodologies such as version control, pre-deployment validation, automation and testing, into the deployment and management of SD-WAN fabrics at any scale. In this session, you will learn to apply version control tools (e.g., Git, Bitbucket), automation frameworks (e.g., Terraform), and CI/CD pipeline testing and validation techniques. You will discover how to minimize human errors in deploying business logic and accelerate time-to-value. Additionally, you will explore the simplified management of Day 2 operations through a declarative approach, defining network states in a data model. This session is most beneficial for attendees with a basic understanding of SD-WAN principles and version control (e.g., Git). Coding knowledge is not required.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Rameez Rahim M</b><br><span>Product Management Technical Leader, Cisco</span></div><div class="speaker"><b>Devendra Gupta</b><br><span>Product Management Technical Leader, Cisco</span></div><div class="speaker"><b>Vladimir Joshevski</b><br><span>Product Management Architect, Cisco</span></div><div class="speaker"><b>Udit Mehrotra</b><br><span>Product Management Technical Leader, Cisco</span></div></div>
+</div><div class="session" id="1785948288410001kyZX">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKENT-2115</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Automate Your Catalyst SD-WAN with Network as Code</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 16:30–18:00 · ICC Capital Suite 12</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SD-WAN</span><span class="chip">Cisco Services (CX)</span><span class="chip">DevOps</span></div></dd>
+<dt>Also in</dt><dd>Dive into Unified Branch Design, Dive into Catalyst SD-WAN Operations</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENT-2115">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKENT-2115</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Network as Code enables organizations to automate network management and achieve greater agility, significantly reducing manual effort and errors. This session demonstrates how to apply the Network as Code approach to automate Catalyst SD-WAN, accelerating migration and change implementation by up to 90%. Attendees will learn how to leverage automation to define data models, perform automated pre-change validation, deploy configurations using Terraform, and manage network changes through a full CI/CD pipeline. Understanding of basic Catalyst SD-WAN concepts is expected.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Tomasz Zarski</b><br><span>SASE Solutions Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948341214001kXj3">
+<div class="shead">
+<div class="tagline"><span class="session-code">LTRATO-2014</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Instructor-led Lab · 240 min</span></div>
+<h3>Automating Cloud-Managed Networking for SD-WAN, Switching, and Wireless with Network as Code</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 08:30–12:30 · LAB 1 Albert Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Meraki</span><span class="chip">DevOps</span><span class="chip">Operations</span><span class="chip">Automation</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTRATO-2014">https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTRATO-2014</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>As organizations rapidly scale their digital infrastructures, the ability to automate cloud-managed networking becomes essential. This session introduces Network as Code, showing how to integrate DevOps methodologies into the deployment and management of cloud-managed Meraki networks across SD-WAN, switching, and wireless.</p><p>Attendees will learn how to use Infrastructure as Code (IaC) principles with tools like Terraform, together with cloud-managed networking APIs, to automate configurations, enhance operational efficiency, and streamline Day 2 operations.</p><p>Through hands-on labs and ready-to-use, step-by-step templates built on Cisco Validated Designs (CVDs), you&#39;ll learn how to take a single desired design and apply it consistently across multiple branches, such as a full Unified Branch spanning SD-WAN, switching, and wireless. You&#39;ll see how version control (e.g., Git), automated workflows, and CI/CD pipelines speed up deployments, keep configurations consistent across sites, and enforce security policies at scale.</p><p>Key Learning Objectives:</p><p>Automate cloud-managed SD-WAN, switching, and wireless deployments using IaC and Terraform</p><p>Use step-by-step, reusable templates to stand up and scale branch networks from a single declarative definition</p><p>Apply automated testing and validation techniques to reduce errors and accelerate time-to-value</p><p>By the end of the session, attendees will have hands-on knowledge to implement Network as Code across their cloud-managed infrastructure, understanding how CVDs can be translated into templates and deployed at scale, enhancing agility and scalability while minimizing manual intervention in day-to-day network operations. This session is ideal for professionals with a basic understanding of networking APIs and version control (Git, GitHub, etc.), but coding knowledge is not required.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Jon Humphries</b><br><span>Solutions Architect, Cisco</span></div><div class="speaker"><b>Snezana Mitrovic</b><br><span>Principal Architect, Cisco</span></div></div>
+</div><div class="session" id="1785948281408001k5dJ">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKDCN-2616</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Network as Code for VXLAN/EVPN Networks with Nexus Dashboard</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 16:45–18:15 · ICC Capital Suite 8</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Automation</span><span class="chip">Data Center</span></div></dd>
+<dt>Also in</dt><dd>Data Center, NXOS Technologies</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKDCN-2616">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKDCN-2616</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>This breakout session at Cisco Live Datacenter focuses on the critical role of automation in accelerating both the deployment and ongoing management of VXLAN EVPN fabrics. Attendees will explore how Network as Code principles empower network teams to automate the provisioning of VXLAN BGP EVPN overlays, enabling rapid, consistent, and error-free fabric deployments. The session also highlights automation for day-2 operations, including configuration updates which is essential for maintaining fabric health and agility in dynamic data center environments.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Thomas Renzy</b><br><span>Customer Delivery Architect, Cisco</span></div></div>
+</div><div class="session" id="1785948310436001kC4H">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKXAR-3022</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Automating ACI, SD-WAN, and Campus (SDA and IOS-XE) with Service-as-Code: Simplifying Cross-Domain Integration and Policy Consistency</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 16:45–18:15 · Victoria Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">SD-WAN</span><span class="chip">Data Center</span><span class="chip">Enterprise Architecture</span></div></dd>
+<dt>Also in</dt><dd>Campus Architecture</dd>
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKXAR-3022">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKXAR-3022</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Enterprises run ACI in the data center, SD-WAN in the WAN, and a mix of SDA and standalone IOS-XE at the campus edge. Integrating these domains consistently across the data, control, and policy planes remains a major challenge. This session presents a prescriptive architecture for ACI–SD-WAN–Campus integration and introduces  Service-as-Code (SAC)  as the automation model that operationalizes it.</p><p>Service-as-Code enables declarative configuration across controller-based (ACI, SD-WAN, SDA) and direct-to-device (IOS-XE) environments using Cisco-managed data models. It integrates with Git-based CI/CD workflows for incremental change, and applies automated pre and post validation to enforce compliance. The framework also delivers cross-domain orchestration from a single interface to ensure consistent policy, secure segmentation, and operational efficiency across the enterprise network.</p><p>Attendees will learn how to design a cohesive multidomain architecture and automate it end to end using Service-as-Code to achieve unified policy enforcement and simplified operations at scale.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Zig Zsiga</b><br><span>Principal Architect, Cisco</span></div></div>
+</div><div class="session" id="1785948344066001ksgk">
+<div class="shead">
+<div class="tagline"><span class="session-code">LTRDCN-2604</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Instructor-led Lab · 240 min</span></div>
+<h3>ACI Infrastructure as Code with Terraform</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 08:30–12:30 · LAB 8 Connaught Room 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Automation</span><span class="chip">Data Center</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTRDCN-2604">https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTRDCN-2604</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Cisco ACI is the leading DC solution that allows customers to connect workloads within and across environments such as bare-metal servers, VMs, and public or private clouds. Terraform, by HashiCorp, allows DevOps engineers to provision infrastructure such as ACI and Nexus Dashboard Orchestrator (NDO). In this lab, you will learn what Infrastructure as Code means, what Terraform is, and the configuration language it uses, the HashiCorp configuration language (HCL). You will provision and automate ACI and NDO with the Terraform plugins for both. The session will also cover additional Terraform features such as debugging, iteration, modules, and workspaces.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Jorge Gomez Velasquez</b><br><span>Customer Delivery Architect, Cisco</span></div><div class="speaker"><b>Thomas Renzy</b><br><span>Customer Delivery Architect, Cisco</span></div><div class="speaker"><b>Justyna Chowaniec</b><br><span>Customer Delivery Architect, Cisco</span></div></div>
+</div><div class="session" id="1785948345797001kwqo">
+<div class="shead">
+<div class="tagline"><span class="session-code">LTRENS-3751</span><span class="lvl lvl-3">Advanced</span>
+<span class="type">Instructor-led Lab · 240 min</span></div>
+<h3>SD-Access as Code with Cisco Catalyst Center and ISE Automation</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 14:00–18:00 · LAB 9 Connaught Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Cisco Catalyst Center</span><span class="chip">Automation</span><span class="chip">Programmability</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTRENS-3751">https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTRENS-3751</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>The evolution of IT consumption is trending towards operational simplicity and tight integration with business objectives. A key driver of organizational success is adopting streamlined operations. NetDevOps has emerged as a critical methodology for managing IT infrastructure, offering advantages in cost optimization, risk mitigation, and standardization. At Cisco, the &#34;as Code&#34; methodology is a strategic focus, especially in services, allowing customers to adopt the NetDevOps framework. This enables them to leverage Cisco&#39;s expertise in implementing and integrating these practices within their IT environments. The Cisco Catalyst Center is gaining traction across various industries, delivering significant simplification in operational tasks from Day 0 (device onboarding), Day 1 (initial configuration), to Day 2 and beyond (ongoing management). With built-in automation, it drastically reduces the time and effort needed for planning, deploying, and managing networks. This lab session will showcase the capabilities of the &#34;Services as Code&#34; methodology, with a focus on Day 0 and Day N operations in a campus setting. Attendees will have the opportunity to explore validation, implementation, and testing processes using open-source tools like Python and Terraform, demonstrating integration with Catalyst Center and Cisco Identity Services Engine (ISE).</p><p>The lab will provide a comprehensive overview on:</p><p>Interaction with Catalyst Center and ISE APIs</p><p>Utilizing Catalyst Center/ISE Terraform providers and module</p><p>Executing Day 0 and Day N operations with the Services as Code methodology (including PnP, LAN Automation, Software-Defined Access (SDA) Fabric deployment, TrustSec, and Policy Set management)</p><p>Pre and post-deployment validation techniques</p><p>Integration with CI/CD pipelines</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Marcin Hamróz</b><br><span>Principal Architect, Cisco</span></div><div class="speaker"><b>Jaroslaw Gawron</b><br><span>Principal Engineer, Cisco</span></div><div class="speaker"><b>Kuba Mazurkiewicz</b><br><span>Customer Delivery Architect, Cisco</span></div></div>
+</div><div class="session" id="1785948348246001kQGx">
+<div class="shead">
+<div class="tagline"><span class="session-code">LTROPS-2711</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Instructor-led Lab · 240 min</span></div>
+<h3>End-to-End Network Validation with Cisco&#39;s Network as Code (NaC)</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 14:00–18:00 · LAB 1 Albert Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Cisco Services (CX)</span><span class="chip">DevOps</span><span class="chip">Operations</span><span class="chip">Automation</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTROPS-2711">https://www.ciscolive.com/emea/learn/session-catalog.html?search=LTROPS-2711</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Cisco’s CX Test Automation Manager (CXTM) is leveraged across multiple services to enable customers to quickly and confidently adopt new technologies and changes by delivering end-to-end test automation that reduces risk, accelerates deployment, provides assurance, and delivers high-quality results across their networks. A key benefit of CXTM is its extensive CX Test Automation (CXTA) libraries, which offer reusable test components supporting multiple automation frameworks, including Robot, pyATS, Genie, Python, and others. This enables validation across Cisco devices, third-party devices, and test tools. In this session, attendees will develop test automation using CXTM to comprehensively validate data center network device deployments. In addition to providing an intuitive GUI, CXTM offers a northbound REST API for integration with NetDevOps environments and other tooling. Attendees will learn best practices for embedding network validation into modern NetDevOps workflows. They will then build a CI/CD pipeline to deploy a new switch into a data center, leveraging Network as Code (NaC) data models to deploy the configuration and using CXTM to validate the operational state of the deployment. By the end of the lab, attendees will have applied GitLab, Network as Code (NaC), Cisco Modeling Labs (CML), and CXTM to enable continuous testing and validation of preproduction network configurations, ensuring rapid and reliable deployment readiness.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Mac Carr</b><br><span>Solutions Architect, Cisco</span></div><div class="speaker"><b>Nandakumar Arunachalam</b><br><span>CXPM Product Management Architect, Cisco</span></div></div>
+</div><div class="session" id="1785818886309001fLAn">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKOPS-2280</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Branch as Code: Automating Unified Branch Deployment with Terraform and Cisco Validated Designs</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Fri 12 Feb, 09:00–10:00 · Victoria Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Automation &amp; Orchestration</span><span class="chip">Automation</span><span class="chip">Network Management</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKOPS-2280">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKOPS-2280</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Network teams are still manually pushing branch changes with the command line, while software teams have been using Infrastructure as Code for years. This session will show how Cisco Unified Branch brings software discipline to routing, switching, wireless, and security using the Branch as Code method. You&#39;ll see how easy it is to deploy standardized small, medium, and large branches at scale using human-readable YAML data models, Cisco Validated Designs, and Terraform providers. We&#39;ll demonstrate a live workflow, including how to check changes before they happen, get merge requests approved, and automate deployments. After this session, you&#39;ll have ideas to make it easier for people to manage network configurations, reduce changes that break services, and treat network settings like source code. Some knowledge of branch networking is recommended.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Jon Hartman</b><br><span>Consulting Solutions Architect, Cisco</span></div></div>
+</div><div class="session" id="1785748803494001MLXJ">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKOPS-2942</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Scaling Network as Code: Architecting for Large-Scale Automation</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Fri 12 Feb, 11:00–12:30 · Victoria Room 5</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Automation &amp; Orchestration</span><span class="chip">Operations</span><span class="chip">Automation</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKOPS-2942">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKOPS-2942</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>As network complexity grows, shifting from manual configuration to standardised Network as Code (NaC) is essential. This session explores leveraging the Cisco Network as Code framework to architect and scale infrastructure, using ACI, NX-OS, and Firepower as examples - though principles apply to all supported architectures. We move beyond basics to focus on architectural patterns for scaling in large, multi-domain environments. Learn to transition from siloed configs to a unified, declarative model ensuring consistency across the fabric and security perimeter. We demonstrate integrating NaC into robust CI/CD pipelines, focusing on environment promotion, state reconciliation, and validation. Finally, we address the &#34;scaling wall&#34; - operational challenges of growing automation—and provide strategies for modularity, schema management, and lifecycle governance.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Morten Skriver</b><br><span>Principal Architect, Cisco</span></div><div class="speaker"><b>Anders C Pedersen</b><br><span>Senior Customer Delivery Architect, Cisco</span></div></div>
+</div>
+
+<div class="foot">Generated 30 Nov 2026 18:06 from the public Cisco Live session catalog. Sessions, times and rooms may change; check the catalog link before the event. Reservation is done on ciscolive.com.</div>
+</main>
+</body></html>

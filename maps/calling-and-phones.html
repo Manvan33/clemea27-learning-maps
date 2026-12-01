@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calling and Phones – Cisco Live EMEA 2027</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --night: #07182D; --blue: #0A60FF; --cyan: #02C8FF; --pink: #FF007F; --orange: #FF9000;
+        --ink: #1B2A3D; --muted: #5B6B80; --line: #DCE3EE; --soft: #F3F6FB; --blue-soft: #EAF1FF;
+        --grad: linear-gradient(to right, #0A60FF, #02C8FF, #02C8FF, #FF007F, #FF9000); }
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt;
+       line-height: 1.45; color: var(--ink); margin: 0; background: #fff; }
+a { color: var(--blue); text-decoration: none; }
+
+/* Header */
+.hero { border: 1px solid var(--line); border-radius: 15px; padding: 16pt 18pt 14pt; position: relative;
+        overflow: hidden; margin-bottom: 14pt; background: #fff; }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5pt; background: var(--grad); }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
+           margin: 4pt 0 0; }
+h1 { font-size: 26pt; line-height: 1.1; font-weight: 800; color: var(--night); margin: 4pt 0 6pt;
+     letter-spacing: -.01em; }
+.crumb { font-size: 9.5pt; color: var(--muted); margin: 0 0 10pt; }
+.crumb b { color: var(--night); font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 5pt; }
+.pill { display: inline-block; border-radius: 32px; padding: 2.5pt 9pt; font-size: 8pt; font-weight: 600;
+        background: var(--blue-soft); color: var(--night); white-space: nowrap; }
+.pill.strong { background: var(--night); color: #fff; }
+
+/* Section titles */
+h2.section { font-size: 13pt; font-weight: 800; color: var(--night); margin: 16pt 0 8pt; display: flex;
+             align-items: center; gap: 8pt; }
+h2.section::after { content: ""; flex: 1; height: 2pt; border-radius: 2pt; background: var(--grad); opacity: .85; }
+
+/* Static mini-calendar: common time scale, one column per event day. */
+.calendar-section { break-inside: avoid; }
+.minical { display: grid; grid-template-columns: 30pt repeat(5, minmax(0, 1fr));
+           border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cal-axis, .cal-day { min-width: 0; }
+.cal-day { border-left: 1px solid var(--line); }
+.cal-heading { height: 28pt; display: flex; align-items: center; justify-content: center;
+               background: var(--soft); color: var(--night); font-size: 8pt; font-weight: 700; }
+.cal-track { height: 360pt; position: relative; background: #fff; }
+.cal-hour { position: absolute; left: 0; right: 0; border-top: 1px solid #E8EDF5; }
+.cal-axis .cal-hour { border: 0; text-align: right; padding-right: 4pt;
+                      color: var(--muted); font-size: 6.5pt; transform: translateY(-50%); }
+.cal-block { position: absolute; display: block; padding: 4pt 3pt; border-radius: 6px;
+             border: 1px solid #ADC5EF; border-left: 2pt solid var(--blue);
+             background: var(--blue-soft); color: var(--night); overflow: hidden; }
+.cal-block strong { display: block; font-size: 6.5pt; font-weight: 800; white-space: nowrap;
+                    color: var(--night); letter-spacing: -.02em; }
+.cal-block time { display: block; font-size: 6pt; line-height: 1.4; color: #34465E; }
+.cal-block.narrow { padding-left: 2pt; padding-right: 2pt; }
+.cal-block.narrow strong { font-size: 5pt; letter-spacing: -.03em; }
+.cal-block.narrow time { font-size: 5.5pt; }
+.cal-empty { padding: 12pt 4pt; text-align: center; font-size: 7pt; color: var(--muted); }
+.cal-note { font-size: 7.5pt; color: var(--muted); margin: 6pt 0 10pt; }
+.walkin { font-size: 8pt; color: var(--night); }
+.sessions-heading { break-before: page; }
+
+/* Levels */
+.lvl { display: inline-block; border-radius: 32px; padding: 1pt 7pt; font-size: 7.4pt; font-weight: 700;
+       border: 1px solid currentColor; white-space: nowrap; }
+.lvl-1 { color: #0B8FB8; } .lvl-2 { color: var(--blue); } .lvl-3 { color: #D6006B; } .lvl-0 { color: var(--muted); }
+
+/* Session cards */
+.session { border: 1px solid var(--line); border-radius: 12px; padding: 11pt 13pt 10pt; margin: 0 0 9pt;
+           position: relative; overflow: hidden; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.session::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5pt;
+                   background: linear-gradient(to bottom, #0A60FF, #02C8FF); }
+.shead { break-inside: avoid; break-after: avoid; }
+.tagline { display: flex; align-items: center; gap: 5pt; margin-bottom: 4pt; }
+.session-code { display: inline-block; border-radius: 32px; padding: 1.5pt 8pt; font-size: 7.8pt; font-weight: 700;
+        background: var(--blue); color: #fff; letter-spacing: .03em; }
+.type { font-size: 7.8pt; font-weight: 600; color: var(--muted); }
+h3 { font-size: 12pt; line-height: 1.25; font-weight: 700; color: var(--night); margin: 0 0 7pt; }
+.facts { display: grid; grid-template-columns: 52pt 1fr; gap: 2pt 8pt; font-size: 8.3pt; margin: 0 0 7pt;
+         background: var(--soft); border-radius: 10px; padding: 6pt 9pt; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.facts dd.when { font-weight: 600; color: var(--night); }
+.chips { display: flex; flex-wrap: wrap; gap: 3pt; }
+.chip { border-radius: 32px; padding: 0.5pt 6.5pt; font-size: 7.5pt; background: #fff; border: 1px solid var(--line); }
+.abstract p { margin: 0 0 5pt; text-align: justify; }
+.session-description { margin: 8pt 0; }
+.session-description summary { cursor: pointer; color: var(--night); font-weight: 600;
+                               padding: 5pt 0; }
+.session-description summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.session-description[open] summary { margin-bottom: 5pt; }
+.label { font-size: 7.6pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .1em;
+         margin: 7pt 0 3pt; }
+.speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 12pt; }
+.speaker { break-inside: avoid; font-size: 8.5pt; }
+.speaker b { font-weight: 700; color: var(--night); }
+.speaker span { color: var(--muted); }
+
+.foot { margin-top: 14pt; font-size: 7.8pt; color: var(--muted); padding-top: 7pt; position: relative; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2pt; border-radius: 2pt;
+                background: var(--grad); }
+@media screen {
+  body { font-size: 15px; }
+  .document { max-width: 1060px; margin: 0 auto; padding: 0 24px 40px; }
+  .hero { margin-top: 16px; }
+  .calendar-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .minical { min-width: 820px; }
+  .cal-block strong { font-size: 10px; }
+  .cal-block time { font-size: 9px; }
+  .cal-block.narrow strong { font-size: 9px; }
+  .cal-block.narrow time { font-size: 8px; }
+  .session { padding: 22px; margin-bottom: 20px; }
+  .session h3 { font-size: 22px; }
+  .facts { font-size: 14px; grid-template-columns: 75px minmax(0, 1fr); }
+  .facts dd { overflow-wrap: anywhere; }
+  .abstract p { text-align: left; }
+  .speaker { font-size: 14px; }
+  .tagline { flex-wrap: wrap; }
+  .session-code { color: #fff; }
+  .sessions-heading { margin-top: 32px; }
+}
+@media screen and (max-width: 600px) {
+  .document { padding-inline: 16px; }
+  .speakers { grid-template-columns: 1fr; }
+  .session { padding: 18px 14px; }
+}
+@media print {
+  .map-toolbar { display: none; }
+  .calendar-scroll { overflow: visible; }
+}
+</style></head><body>
+<nav class="map-toolbar container" aria-label="Learning map navigation">
+<a href="../index.html">← All learning maps</a>
+<a class="download-button" href="../pdf/calling-and-phones.pdf" download>Download PDF ↓</a>
+</nav>
+<main class="document">
+<div class="hero">
+<p class="eyebrow">Cisco Live EMEA 2027 · Learning Map</p>
+<h1>Calling and Phones</h1>
+<p class="crumb">Collaboration › <b>Calling and Phones</b></p>
+<div class="pills"><span class="pill strong">12 sessions</span><span class="pill">London, 8–12 February 2027</span>
+<span class="pill">Local London time (Europe/London)</span><span class="pill">Catalog data: 30 Nov 2026</span></div>
+</div>
+
+<section class="calendar-section">
+<h2 class="section">Week at a glance</h2>
+<div class="calendar-scroll"><div class="minical">
+<div class="cal-axis"><div class="cal-heading">GMT</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt">09:00</div><div class="cal-hour" style="top: 36.0pt">10:00</div><div class="cal-hour" style="top: 72.0pt">11:00</div><div class="cal-hour" style="top: 108.0pt">12:00</div><div class="cal-hour" style="top: 144.0pt">13:00</div><div class="cal-hour" style="top: 180.0pt">14:00</div><div class="cal-hour" style="top: 216.0pt">15:00</div><div class="cal-hour" style="top: 252.0pt">16:00</div><div class="cal-hour" style="top: 288.0pt">17:00</div><div class="cal-hour" style="top: 324.0pt">18:00</div>
+</div></div>
+<div class="cal-day"><div class="cal-heading">Mon 08</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+
+<div class="cal-empty">No sessions</div>
+</div></div><div class="cal-day"><div class="cal-heading">Tue 09</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+<a class="cal-block" href="#1785948276344001kx1g" title="BRKCOL-2076 — Cisco Unified Communications Manager (CUCM) Update for On-Premises Calling and Webex Calling Dedicated Instance (DI)" style="top: 90.0pt; height: 54.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKCOL-2076</strong><time>11:30–13:00</time></a><a class="cal-block narrow" href="#1785948322396001kaG0" title="IBOCOL-2130 — CUCM and Webex Calling Hybrid Services" style="top: 171.0pt; height: 36.0pt; left: 1.0%; width: 48.0%">
+<strong>IBOCOL-2130</strong><time>13:45–14:45</time></a><a class="cal-block narrow" href="#1785948277907001kxKl" title="BRKCOL-2787 — Planning and Designing Successful Cloud Calling Deployments with Webex Calling" style="top: 189.0pt; height: 54.0pt; left: 51.0%; width: 48.0%">
+<strong>BRKCOL-2787</strong><time>14:15–15:45</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Wed 10</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+<a class="cal-block" href="#1784555409292001McKb" title="BRKCOL-2318 — Cloud Intelligence for UCM: Extend, Enhance, and Future-Proof UCM" style="top: 45.0pt; height: 36.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKCOL-2318</strong><time>10:15–11:15</time></a><a class="cal-block narrow" href="#1785948276087001kIr6" title="BRKCOL-2043 — Discover the Power of Webex Calling and Its Latest AI Innovations" style="top: 144.0pt; height: 54.0pt; left: 1.0%; width: 31.33%">
+<strong>BRKCOL-2043</strong><time>13:00–14:30</time></a><a class="cal-block narrow" href="#1785510449750001kVvs" title="BRKCOL-2755 — The Best of Both Worlds: Designing Hybrid Collaboration Between CUCM and Webex Cloud" style="top: 171.0pt; height: 36.0pt; left: 34.33%; width: 31.33%">
+<strong>BRKCOL-2755</strong><time>13:45–14:45</time></a><a class="cal-block narrow" href="#1785948322162001kYZp" title="IBOCOL-1120 — Webex Calling: What Do You Want to Know?" style="top: 171.0pt; height: 36.0pt; left: 67.67%; width: 31.33%">
+<strong>IBOCOL-1120</strong><time>13:45–14:45</time></a><a class="cal-block" href="#1785369558052001DMFP" title="BRKCOL-2623 — Transforming Customer Service with Webex Calling Customer Assist &amp; AI" style="top: 225.0pt; height: 36.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKCOL-2623</strong><time>15:15–16:15</time></a><a class="cal-block" href="#1785948277832001kq6c" title="BRKCOL-2698 — Webex Calling Multi-Tenant Architecture" style="top: 279.0pt; height: 54.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKCOL-2698</strong><time>16:45–18:15</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Thu 11</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+<a class="cal-block narrow" href="#1785948276400001kw4V" title="BRKCOL-2079 — Streamlining the Transition from Cisco UCM to Webex Calling Multi-Tenant" style="top: 144.0pt; height: 54.0pt; left: 1.0%; width: 48.0%">
+<strong>BRKCOL-2079</strong><time>13:00–14:30</time></a><a class="cal-block narrow" href="#1785948276282001ksKW" title="BRKCOL-2068 — Cisco IP Phones: The Product Updates that we all Need to Know" style="top: 171.0pt; height: 36.0pt; left: 51.0%; width: 48.0%">
+<strong>BRKCOL-2068</strong><time>13:45–14:45</time></a>
+
+</div></div><div class="cal-day"><div class="cal-heading">Fri 12</div><div class="cal-track">
+<div class="cal-hour" style="top: 0.0pt"></div><div class="cal-hour" style="top: 36.0pt"></div><div class="cal-hour" style="top: 72.0pt"></div><div class="cal-hour" style="top: 108.0pt"></div><div class="cal-hour" style="top: 144.0pt"></div><div class="cal-hour" style="top: 180.0pt"></div><div class="cal-hour" style="top: 216.0pt"></div><div class="cal-hour" style="top: 252.0pt"></div><div class="cal-hour" style="top: 288.0pt"></div><div class="cal-hour" style="top: 324.0pt"></div>
+<a class="cal-block" href="#1785948277514001kCto" title="BRKCOL-2312 — Enabling Cloud and Premise Deployments with CUBE" style="top: 0.0pt; height: 54.0pt; left: 1.0%; width: 98.0%">
+<strong>BRKCOL-2312</strong><time>09:00–10:30</time></a>
+
+</div></div>
+</div></div>
+<p class="cal-note">Local London time. Simultaneous sessions appear side by side. Click a code to open its detailed description. This is a learning map, not a reserved agenda.</p>
+
+</section>
+
+<h2 class="section sessions-heading">Sessions</h2>
+<div class="session" id="1785948276344001kx1g">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2076</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Cisco Unified Communications Manager (CUCM) Update for On-Premises Calling and Webex Calling Dedicated Instance (DI)</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 11:30–13:00 · Victoria Room 2</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Webex</span><span class="chip">Cloud Native</span><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2076">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2076</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Come and learn about how Cisco is committed to providing flexibility and confidence to customers through their digital transformation journey with the power of Cisco Unified Communication Manager (CUCM) platform. This session will cover Cisco&#39;s CUCM product strategy, product lifecycle changes, and high level roadmap for on-premises deployments including solutions with Jabber, Webex App, Devices, and other CUCM family applications. This session will also enable you with detailed insights on key platform updates, specifications, and compatibility requirements to help you upgrade to CUCM 15 and in the future CUCM 16 with confidence. Additionally, we will cover the current and future Hypervisor strategy and roadmap plans for running the CUCM application stack on-premises in this session.</p><p>You will also learn the latest on Webex Calling strategy, and how CUCM platform empowers the customer&#39;s cloud journey with Webex Calling Dedicated Instance. The session will cover overview of Dedicated Instance and latest enhancements, and discuss high level integration for cloud options to the latest CUCM versions, the Webex app, and Webex Calling.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Justin Jordan</b><br><span>Senior Product Manager, Cisco</span></div></div>
+</div><div class="session" id="1785948322396001kaG0">
+<div class="shead">
+<div class="tagline"><span class="session-code">IBOCOL-2130</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Interactive Breakout · 60 min</span></div>
+<h3>CUCM and Webex Calling Hybrid Services</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 13:45–14:45 · IBO - Greenwich Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Webex</span><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOCOL-2130">https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOCOL-2130</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Webex Calling Hybrid Services for Cisco Unified Communications Manager (UCM) extend the value of existing on-premises voice deployments by seamlessly integrating them with Cisco’s cloud-based calling platform. These services provide a bridge between enterprise UCM systems and the Webex cloud, enabling organizations to leverage advanced cloud capabilities - such as Webex AI Assistant, intelligent call routing, analytics, and centralized management - without disrupting established UCM investments. After a brief introduction on the planned services, we will have an interactive discussion on which ones are the most relevant to you, and open the floor to other ideas.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Alec Walker</b><br><span>Director Product Management, Cisco</span></div></div>
+</div><div class="session" id="1785948277907001kxKl">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2787</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Planning and Designing Successful Cloud Calling Deployments with Webex Calling</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Tue 09 Feb, 14:15–15:45 · ICC Capital Suite 15</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Webex</span><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2787">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2787</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Customers and partners considering a cloud calling deployment based on Webex Calling, need to tackle a number of decisions including PSTN selection, location planning, dial plan design, call routing, integrations with existing call control systems and mapping business requirements to Webex Calling features. In this session, the attendees will get guidance on all of the above and, in addition, in this session some of the latest features of Webex Calling are covered. This session does not cover Webex Calling dedicated instance.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Johannes Krohn</b><br><span>Principal Technical Marketing Engineer, Cisco</span></div></div>
+</div><div class="session" id="1784555409292001McKb">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2318</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Cloud Intelligence for UCM: Extend, Enhance, and Future-Proof UCM</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 10:15–11:15 · ICC Capital Suite 10</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Webex</span><span class="chip">AI Agents</span><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2318">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2318</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Discover Cisco’s new Cloud Intelligence offer for Unified Communications Manager (UCM), designed to help you protect your on-premises investment while accelerating innovation through the cloud. Learn how you can continue running UCM on premises while enabling cloud-delivered AI experiences, advanced services, and continuous innovation—without disrupting your existing deployment. We’ll cover the capabilities available today, preview the roadmap ahead, and explain how the same license provides a seamless path to Webex Calling whenever you’re ready to migrate.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Stefano Giorcelli</b><br><span>Principal Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948276087001kIr6">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2043</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Discover the Power of Webex Calling and Its Latest AI Innovations</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 13:00–14:30 · Greenwich Room 4</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2043">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2043</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Discover how Webex Calling is transforming cloud communications with powerful AI innovations and enhanced management capabilities.</p><p>Explore the latest AI features including smart audio, live captions and transcription, AI-generated summaries, call sentiment, suggested responses, real-time translation, and the new AI Assistant experiences. See how native call recording and integrated insights elevate productivity for users, agents, and supervisors.</p><p>Learn how Webex Customer Assist delivers modern queueing, supervisor tools, and click-to-call capabilities directly within Webex Calling, and how AI Receptionist automates interactions to streamline everyday call handling.</p><p>We’ll also highlight recent Control Hub improvements that simplify provisioning, increase visibility, and enhance administrative efficiency.</p><p>Join us to experience how Webex Calling combines AI, customer engagement, and operational simplicity to power the future of enterprise communications.</p></div>
+</details>
+
+<div class="label">Speakers</div><div class="speakers">
+<div class="speaker"><b>Jose Gregorio Linero</b><br><span>Collaboration Solutions Engineer, Cisco</span></div><div class="speaker"><b>Vladimiro Lerena</b><br><span>Solutions Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785510449750001kVvs">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2755</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>The Best of Both Worlds: Designing Hybrid Collaboration Between CUCM and Webex Cloud</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 13:45–14:45 · ICC Capital Suite 12</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Webex</span><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2755">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2755</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Modern collaboration demands seamless interaction between on-premises and cloud users. This session explores how hybrid architectures—leveraging CUCM, Video Mesh Nodes, CCUC and Local Gateways—connect to Webex Calling to create a unified experience. Learn how to enable transparent communication, extend existing investments, and unlock cloud innovations such as AI-powered features for on-prem users. Gain practical insights into architecture patterns, design considerations, available features, and real-world deployment strategies.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Johannes Krohn</b><br><span>Principal Technical Marketing Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948322162001kYZp">
+<div class="shead">
+<div class="tagline"><span class="session-code">IBOCOL-1120</span><span class="lvl lvl-1">Introductory</span>
+<span class="type">Interactive Breakout · 60 min</span></div>
+<h3>Webex Calling: What Do You Want to Know?</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 13:45–14:45 · IBO - Greenwich Room 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Webex</span><span class="chip">Cloud Native</span><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOCOL-1120">https://www.ciscolive.com/emea/learn/session-catalog.html?search=IBOCOL-1120</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Let&#39;s have a chat. This will be an interactive roundtable discussion with Cisco product managers and industry executives on Webex Calling. Do you have a question or a great idea? Want to ask about what&#39;s coming? We look forward to hearing from you: our customers and our partners.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Justin Jordan</b><br><span>Senior Product Manager, Cisco</span></div></div>
+</div><div class="session" id="1785369558052001DMFP">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2623</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Transforming Customer Service with Webex Calling Customer Assist &amp; AI</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 15:15–16:15 · ICC Capital Suite 1</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Webex</span><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2623">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2623</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Exceptional customer service no longer requires the complexity of a full-scale contact center solution. This session will explore the latest Webex Calling Customer Assist capabilities along with some of the Webex AI features that can transform your customer service.</p><p>Learn about the latest Customer Assist features and how they help agents streamline their customer interactions across multiple channels, help supervisors efficiently manage their teams, and enhance the callers experience. We will explore how integrating Webex Calling AI features—AI Receptionist, caller intent, automated shared summaries, and others—empowers the agents to prepare more effectively, maintain focus, and capture critical data with every customer interaction. We will wrap up by highlighting key roadmap features, illustrating our investment and plans to enhance of the solution.</p><p>You will leave this session with an understanding of the latest features, considerations for when to leverage other AI features, and insights into the roadmap for delivering an AI-powered customer experience in Webex Calling.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Steven Fly</b><br><span>Technical Marketing Engineer,  Technical Lead, Cisco</span></div></div>
+</div><div class="session" id="1785948277832001kq6c">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2698</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Webex Calling Multi-Tenant Architecture</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Wed 10 Feb, 16:45–18:15 · Albert Room 1</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2698">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2698</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>This session will give customers and partners insights into how Webex Calling operates, and give them the information they need to understand how Webex Calling provides secure and reliable services.</p><p>Topics will include:</p><p>Webex Platform Introduction</p><p>Global Topology</p><p>Data Residency</p><p>Regional Media</p><p>PSTN</p><p>Call Recording</p><p>PSTN for WxCC</p><p>Hybrid Services</p><p>AI: Media Transcripts, Summaries</p><p>Agentic AI: Receptionist and Agents</p><p>High Availability</p><p>Security</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Owen Friel</b><br><span>Distinguished Engineer, Cisco</span></div></div>
+</div><div class="session" id="1785948276400001kw4V">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2079</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Streamlining the Transition from Cisco UCM to Webex Calling Multi-Tenant</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 13:00–14:30 · ICC Capital Suite 3</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Webex</span><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2079">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2079</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Moving your UCM calling platform to Webex Calling Multi-tenant can be a big undertaking. However, by following a proven process and leveraging Webex and Cisco Partner tools, you can reduce some of your effort and stress.</p><p>In this session, we will review the recommended PPDIO framework and a phased approach to the transition while highlighting the key activities for a successful transition. We will discuss where and how each of the Control Hub tools can be used to assist with the transition process.</p><p>You will leave the session with an understanding of what is required to move to Webex Calling Multi-tenant, the tools that can help, and how each tool works.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Steven Fly</b><br><span>Technical Marketing Engineer,  Technical Lead, Cisco</span></div></div>
+</div><div class="session" id="1785948276282001ksKW">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2068</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 60 min</span></div>
+<h3>Cisco IP Phones: The Product Updates that we all Need to Know</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Thu 11 Feb, 13:45–14:45 · ICC Capital Suite 9</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Webex</span><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2068">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2068</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>Explore the latest information on features for the Cisco Desk and Wireless Phones that can benefit your organization:</p><p>Deep Dive on the Cisco Desk Phone 9800 Series</p><p>Deployment &amp; Management</p><p>Action Button</p><p>New Features</p><p>Cisco Wireless Phone 9821</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>David Scott</b><br><span>Engineering Product Manager, Cisco</span></div></div>
+</div><div class="session" id="1785948277514001kCto">
+<div class="shead">
+<div class="tagline"><span class="session-code">BRKCOL-2312</span><span class="lvl lvl-2">Intermediate</span>
+<span class="type">Breakout · 90 min</span></div>
+<h3>Enabling Cloud and Premise Deployments with CUBE</h3>
+<dl class="facts">
+<dt>When</dt><dd class="when">Fri 12 Feb, 09:00–10:30 · ICC Capital Suite 9</dd>
+
+<dt>Topics</dt><dd><div class="chips"><span class="chip">Collaboration</span></div></dd>
+
+<dt>Catalog</dt><dd><a href="https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2312">https://www.ciscolive.com/emea/learn/session-catalog.html?search=BRKCOL-2312</a></dd>
+</dl>
+</div>
+
+<details class="session-description">
+<summary>Description</summary>
+<div class="abstract"><p>CUBE Enterprise has been Cisco&#39;s flagship on-premises session border controller (SBC) on the routing platform for over two decades. This session will begin with a recap on CUBE and configuration best practices for first-time session attendees. This will be followed by new features and platforms introduced in recent releases, such as the launch of virtual DSP and Cisco Secure Series platforms. Lastly, it will briefly touch on Local Gateway (LGW) and Survivability Gateway (SGW) for Webex Calling.</p></div>
+</details>
+
+<div class="label">Speaker</div><div class="speakers">
+<div class="speaker"><b>Hussain Ali</b><br><span>Technical Marketing Engineering Technical Leader, Cisco</span></div></div>
+</div>
+
+<div class="foot">Generated 30 Nov 2026 18:05 from the public Cisco Live session catalog. Sessions, times and rooms may change; check the catalog link before the event. Reservation is done on ciscolive.com.</div>
+</main>
+</body></html>
